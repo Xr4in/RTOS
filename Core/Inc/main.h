@@ -61,6 +61,23 @@ void Error_Handler(void);
 #define LED2_GPIO_Port GPIOA
 #define LED_GREEN_Pin GPIO_PIN_2
 #define LED_GREEN_GPIO_Port GPIOA
+#define TP_DO_Pin GPIO_PIN_4
+#define TP_DO_GPIO_Port GPIOC
+#define TP_CS_Pin GPIO_PIN_1
+#define TP_CS_GPIO_Port GPIOB
+#define TP_CLK_Pin GPIO_PIN_10
+#define TP_CLK_GPIO_Port GPIOB
+#define TP_DIN_Pin GPIO_PIN_11
+#define TP_DIN_GPIO_Port GPIOB
+#define LCD_CS_Pin GPIO_PIN_6
+#define LCD_CS_GPIO_Port GPIOB
+#define LCD_DC_Pin GPIO_PIN_7
+#define LCD_DC_GPIO_Port GPIOB
+#define LCD_RST_Pin GPIO_PIN_8
+#define LCD_RST_GPIO_Port GPIOB
+#define TP_IRQ_Pin GPIO_PIN_9
+#define TP_IRQ_GPIO_Port GPIOB
+#define TP_IRQ_EXTI_IRQn EXTI9_5_IRQn
 
 /* USER CODE BEGIN Private defines */
 

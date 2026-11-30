@@ -19,8 +19,9 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "cmsis_os.h"
+#include "spi.h"
 #include "gpio.h"
-
+#include "lcd.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -88,16 +89,16 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_SPI3_Init();
   /* USER CODE BEGIN 2 */
-
+  LCD_Init();
   /* USER CODE END 2 */
 
   /* Init scheduler */
-  osKernelInitialize(); //操作系统内核初始化 /* Call init function for freertos objects (in cmsis_os2.c) */
-  MX_FREERTOS_Init();
-
-  /* Start scheduler */
-  osKernelStart();
+	//freertos����
+  //osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
+  //MX_FREERTOS_Init();
+  //osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
 
@@ -106,7 +107,22 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
+    /* 清屏 */
+    LCD_Clear(WHITE);
 
+    /* 红色空心矩形 */
+    POINT_COLOR = RED;
+    LCD_DrawRectangle(20, 20, 120, 100);
+
+    /* 蓝色圆形 */
+    POINT_COLOR = BLUE;
+    LCD_DrawCircle(220, 65, 40);
+
+    /* 绿色填充矩形 */
+    LCD_Fill(40, 130, 130, 210, GREEN);
+
+    /* 黄色填充矩形 */
+    LCD_Fill(170, 140, 290, 210, YELLOW);
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
