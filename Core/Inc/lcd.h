@@ -69,9 +69,6 @@ extern uint16_t BACK_COLOR;
  * ========================================================= */
 
 void LCD_Init(void);
-void LCD_DisplayOn(void);
-void LCD_DisplayOff(void);
-
 void LCD_Clear(uint16_t color);
 
 void LCD_SetCursor(uint16_t Xpos, uint16_t Ypos);
@@ -81,18 +78,8 @@ void LCD_SetWindows(uint16_t xStar, uint16_t yStar,
 
 void LCD_WriteReg(uint8_t LCD_Reg, uint16_t LCD_RegValue);
 void LCD_WR_DATA(uint8_t data);
-
-uint16_t LCD_RD_DATA(void);
-uint16_t LCD_ReadReg(uint8_t LCD_Reg);
-
 void LCD_WriteRAM_Prepare(void);
-void LCD_WriteRAM(uint16_t RGB_Code);
-uint16_t LCD_ReadRAM(void);
-
 void LCD_direction(uint8_t direction);
-
-void LCD_SetParam(void);
-uint16_t LCD_BGR2RGB(uint16_t c);
 void Lcd_WriteData_16Bit(uint16_t Data);
 
 

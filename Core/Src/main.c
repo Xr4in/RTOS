@@ -22,7 +22,8 @@
 #include "spi.h"
 #include "gpio.h"
 #include "lcd.h"
-
+#include "delay.h"
+#include "xpt2046.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -46,7 +47,9 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+/* XPT2046 原始 ADC 数据 */
+uint16_t touch_x = 0;
+uint16_t touch_y = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -85,7 +88,7 @@ int main(void)
   SystemClock_Config();
 
   /* USER CODE BEGIN SysInit */
-
+  Delay_Init();  /* 初始化公共延时模块 */
   /* USER CODE END SysInit */
 
   /* Initialize all configured peripherals */
@@ -93,6 +96,7 @@ int main(void)
   MX_SPI3_Init();
   /* USER CODE BEGIN 2 */
   LCD_Init();
+  XPT2046_Init();  /* 初始化 XPT2046 触摸驱动 */
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -102,37 +106,37 @@ int main(void)
   //osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
- LCD_CharTypeDef test_mixed[] =
-{
-    // 第一组：温度: 25.6 C
-    {LCD_CHAR_CHINESE, HZ_WEN},
-    {LCD_CHAR_CHINESE, HZ_DU},
-    {LCD_CHAR_ASCII, ':'},
-    {LCD_CHAR_ASCII, ' '},
-    {LCD_CHAR_ASCII, '2'},
-    {LCD_CHAR_ASCII, '5'},
-    {LCD_CHAR_ASCII, '.'},
-    {LCD_CHAR_ASCII, '6'},
-    {LCD_CHAR_ASCII, ' '},
-    {LCD_CHAR_ASCII, 'C'},
-
-    
-};
-
+ /* 清屏 */
 LCD_Clear(WHITE);
 
-LCD_ShowMixedStringRight(300, 40,
-                         test_mixed,
-                         sizeof(test_mixed) / sizeof(test_mixed[0]),
-                         2,
-                         BLUE, WHITE);
+/* 显示测试标题 */
+LCD_ShowString(10, 10, "Touch Test", BLACK, WHITE);
 
+/* 显示 X、Y 标签 */
+LCD_ShowString(10, 50, "X:", BLACK, WHITE);
+LCD_ShowString(10, 80, "Y:", BLACK, WHITE);
+
+/* 显示触摸状态 */
+LCD_ShowString(10, 110, "Touch: Testing", BLACK, WHITE);
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
     /* USER CODE END WHILE */
-    
+    uint16_t raw_x = 0;
+    uint16_t raw_y = 0;
+
+    /* 读取滤波后的原始坐标 */
+    XPT2046_ReadXY_Filtered(&raw_x, &raw_y);
+
+    /* 显示原始 ADC 数据 */
+    LCD_ShowString(10, 10, "Raw X:", BLACK, WHITE);
+    LCD_ShowNum(90, 10, raw_x, 4, BLUE, WHITE);
+
+    LCD_ShowString(10, 40, "Raw Y:", BLACK, WHITE);
+    LCD_ShowNum(90, 40, raw_y, 4, BLUE, WHITE);
+
+    HAL_Delay(50);
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */

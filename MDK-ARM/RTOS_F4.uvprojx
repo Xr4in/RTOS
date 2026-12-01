@@ -533,6 +533,16 @@
               <FileType>1</FileType>
               <FilePath>..\Core\Src\lcd.c</FilePath>
             </File>
+            <File>
+              <FileName>xpt2046.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\xpt2046.c</FilePath>
+            </File>
+            <File>
+              <FileName>delay.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\delay.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
