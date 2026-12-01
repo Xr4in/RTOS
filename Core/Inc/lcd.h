@@ -99,4 +99,90 @@ void LCD_Fill(uint16_t x1, uint16_t y1,
               uint16_t x2, uint16_t y2,
               uint16_t color);
 
+void LCD_ShowChar(uint16_t x, uint16_t y, char chr,
+                  uint16_t color, uint16_t bgcolor);
+
+void LCD_ShowString(uint16_t x, uint16_t y, const char *str,
+                    uint16_t color, uint16_t bgcolor);
+
+void LCD_ShowNum(uint16_t x, uint16_t y, uint32_t num,
+                 uint8_t len, uint16_t color, uint16_t bgcolor);
+
+void LCD_ShowFloat(uint16_t x, uint16_t y, float num,
+                   uint8_t int_len, uint8_t dec_len,
+                   uint16_t color, uint16_t bgcolor);
+
+void LCD_ShowChinese(uint16_t x, uint16_t y,
+                     const unsigned char *font,
+                     uint16_t color, uint16_t bgcolor);
+
+/* 16x16 汉字字模索引 */
+#define HZ_WEN       0   // 温
+#define HZ_DU        1   // 度
+#define HZ_SHI       2   // 湿
+#define HZ_WANG      3   // 网
+#define HZ_LUO       4   // 络
+#define HZ_LIAN      5   // 连
+#define HZ_JIE       6   // 接
+#define HZ_DUAN      7   // 断
+#define HZ_KAI       8   // 开
+#define HZ_ZHENG     9   // 正
+#define HZ_CHANG     10  // 常
+#define HZ_YI        11  // 异
+#define HZ_YUN       12  // 运
+#define HZ_XING      13  // 行
+#define HZ_SHANG     14  // 上
+#define HZ_CHUAN     15  // 传
+#define HZ_CHENG     16  // 成
+#define HZ_GONG      17  // 功
+#define HZ_SHI_BAI   18  // 失
+#define HZ_BAI       19  // 败
+#define HZ_SHE       20  // 设
+#define HZ_ZHI       21  // 置
+#define HZ_FAN       22  // 返
+#define HZ_HUI       23  // 回
+#define HZ_QUE       24  // 确
+#define HZ_DING      25  // 定
+extern const unsigned char HZ_GB16[26][32];
+
+void LCD_ShowChineseString(uint16_t x, uint16_t y,
+                           const uint8_t *str, uint16_t len,
+                           uint16_t color, uint16_t bgcolor);
+
+#define LCD_CHAR_ASCII    0
+#define LCD_CHAR_CHINESE  1
+typedef struct
+{
+    uint8_t type;
+    uint8_t value;
+} LCD_CharTypeDef;
+
+void LCD_ShowMixedString(uint16_t x, uint16_t y,
+                         const LCD_CharTypeDef *str,
+                         uint16_t len,
+                         uint16_t color,
+                         uint16_t bgcolor);
+
+void LCD_ShowMixedStringEx(uint16_t x, uint16_t y,
+                           const LCD_CharTypeDef *str,
+                           uint16_t len,
+                           uint8_t char_spacing,
+                           uint8_t line_spacing,
+                           uint16_t color,
+                           uint16_t bgcolor);
+
+void LCD_ShowMixedStringCenter(uint16_t center_x, uint16_t y,
+                               const LCD_CharTypeDef *str,
+                               uint16_t len,
+                               uint8_t char_spacing,
+                               uint16_t color,
+                               uint16_t bgcolor);
+                        
+void LCD_ShowMixedStringRight(uint16_t right_x, uint16_t y,
+                              const LCD_CharTypeDef *str,
+                              uint16_t len,
+                              uint8_t char_spacing,
+                              uint16_t color,
+                              uint16_t bgcolor);
+
 #endif

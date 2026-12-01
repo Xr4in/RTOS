@@ -22,6 +22,7 @@
 #include "spi.h"
 #include "gpio.h"
 #include "lcd.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -101,28 +102,37 @@ int main(void)
   //osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
+ LCD_CharTypeDef test_mixed[] =
+{
+    // 第一组：温度: 25.6 C
+    {LCD_CHAR_CHINESE, HZ_WEN},
+    {LCD_CHAR_CHINESE, HZ_DU},
+    {LCD_CHAR_ASCII, ':'},
+    {LCD_CHAR_ASCII, ' '},
+    {LCD_CHAR_ASCII, '2'},
+    {LCD_CHAR_ASCII, '5'},
+    {LCD_CHAR_ASCII, '.'},
+    {LCD_CHAR_ASCII, '6'},
+    {LCD_CHAR_ASCII, ' '},
+    {LCD_CHAR_ASCII, 'C'},
+
+    
+};
+
+LCD_Clear(WHITE);
+
+LCD_ShowMixedStringRight(300, 40,
+                         test_mixed,
+                         sizeof(test_mixed) / sizeof(test_mixed[0]),
+                         2,
+                         BLUE, WHITE);
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
     /* USER CODE END WHILE */
-    /* 清屏 */
-    LCD_Clear(WHITE);
-
-    /* 红色空心矩形 */
-    POINT_COLOR = RED;
-    LCD_DrawRectangle(20, 20, 120, 100);
-
-    /* 蓝色圆形 */
-    POINT_COLOR = BLUE;
-    LCD_DrawCircle(220, 65, 40);
-
-    /* 绿色填充矩形 */
-    LCD_Fill(40, 130, 130, 210, GREEN);
-
-    /* 黄色填充矩形 */
-    LCD_Fill(170, 140, 290, 210, YELLOW);
+    
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */

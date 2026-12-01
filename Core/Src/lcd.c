@@ -22,10 +22,11 @@
 #include "lcd.h"
 #include "main.h"
 #include "spi.h"
+#include "font.h"
 
 #include <stdlib.h>
 #include <string.h>
-
+#include <stddef.h>
 /*==============================================================================
  * 1. LCD全局变量
  *============================================================================*/
@@ -482,6 +483,502 @@ void LCD_Fill(uint16_t x1, uint16_t y1,
     }
 
     LCD_CS_High();
+}
+
+void LCD_ShowChar(uint16_t x, uint16_t y, char chr,
+                  uint16_t color, uint16_t bgcolor)
+{
+    uint8_t row;
+    uint8_t col;
+    uint8_t temp;
+    uint16_t old_color;
+
+    /* 只支持 ASCII 32~126 */
+    if (chr < 32 || chr > 126)
+        return;
+
+    /* 检查屏幕边界 */
+    if (x > LCD_W - 8 || y > LCD_H - 16)
+        return;
+
+    old_color = POINT_COLOR;
+
+    /* 获取当前字符的字模索引 */
+    for (row = 0; row < 16; row++)
+    {
+        temp = asc2_1608[(uint8_t)chr - 32][row];
+
+        for (col = 0; col < 8; col++)
+        {
+            if (temp & (0x01 << col))
+                POINT_COLOR = color;
+            else
+                POINT_COLOR = bgcolor;
+
+            LCD_DrawPoint(x + col, y + row);
+        }
+    }
+
+    POINT_COLOR = old_color;
+}
+
+/**
+ * @brief  显示固定长度整数，不足位数前面补 0
+ * @param  x       起始 X 坐标
+ * @param  y       起始 Y 坐标
+ * @param  num     要显示的整数
+ * @param  len     显示位数
+ * @param  color   字体颜色
+ * @param  bgcolor 背景颜色
+ */
+void LCD_ShowNum(uint16_t x, uint16_t y, uint32_t num,
+                 uint8_t len, uint16_t color, uint16_t bgcolor)
+{
+    uint8_t i;
+    uint32_t divisor = 1;
+
+    if (len == 0 || len > 10)
+        return;
+
+    /* 计算最高位对应的除数 */
+    for (i = 1; i < len; i++)
+        divisor *= 10;
+
+    /* 从高位到低位依次显示 */
+    for (i = 0; i < len; i++)
+    {
+        uint8_t digit = (num / divisor) % 10;
+
+        LCD_ShowChar(x + i * 8, y, '0' + digit, color, bgcolor);
+
+        divisor /= 10;
+    }
+}
+
+/**
+ * @brief  显示浮点数，支持正负数
+ * @param  x       起始 X 坐标
+ * @param  y       起始 Y 坐标
+ * @param  num     要显示的浮点数
+ * @param  int_len 整数部分显示位数，不足补零
+ * @param  dec_len 小数部分显示位数
+ * @param  color   字体颜色
+ * @param  bgcolor 背景颜色
+ */
+void LCD_ShowFloat(uint16_t x, uint16_t y, float num,
+                   uint8_t int_len, uint8_t dec_len,
+                   uint16_t color, uint16_t bgcolor)
+{
+    uint32_t int_part;
+    uint32_t dec_part;
+    uint32_t scale = 1;
+    uint8_t i;
+    uint16_t pos = x;
+    uint8_t negative = 0;
+
+    /* 参数检查 */
+    if (int_len == 0 || int_len > 9 || dec_len > 6)
+        return;
+
+    /* 判断正负 */
+    if (num < 0)
+    {
+        negative = 1;
+        num = -num;
+    }
+
+    /* 计算小数倍数 */
+    for (i = 0; i < dec_len; i++)
+        scale *= 10;
+
+    /* 分离整数和小数部分 */
+    int_part = (uint32_t)num;
+    dec_part = (uint32_t)((num - int_part) * scale + 0.5f);
+
+    /* 小数进位处理 */
+    if (dec_part >= scale)
+    {
+        int_part++;
+        dec_part = 0;
+    }
+
+    /* 显示负号 */
+    if (negative)
+    {
+        LCD_ShowChar(pos, y, '-', color, bgcolor);
+        pos += 8;
+    }
+
+    /* 显示整数部分 */
+    LCD_ShowNum(pos, y, int_part, int_len, color, bgcolor);
+    pos += int_len * 8;
+
+    /* 显示小数点 */
+    LCD_ShowChar(pos, y, '.', color, bgcolor);
+    pos += 8;
+
+    /* 显示小数部分 */
+    if (dec_len > 0)
+        LCD_ShowNum(pos, y, dec_part, dec_len, color, bgcolor);
+}
+
+/**
+ * @brief  显示 16x16 汉字
+ * @param  x       起始 X 坐标
+ * @param  y       起始 Y 坐标
+ * @param  font    汉字字模数组指针
+ * @param  color   字体颜色
+ * @param  bgcolor 背景颜色
+ */
+void LCD_ShowChinese(uint16_t x, uint16_t y,
+                     const unsigned char *font,
+                     uint16_t color, uint16_t bgcolor)
+{
+    uint8_t row;
+    uint8_t col;
+    uint8_t temp;
+    uint16_t old_color;
+
+    /* 检查字模指针 */
+    if (font == NULL)
+        return;
+
+    /* 检查屏幕边界 */
+    if (x > LCD_W - 16 || y > LCD_H - 16)
+        return;
+
+    old_color = POINT_COLOR;
+
+    /* 逐行读取 16x16 字模 */
+    for (row = 0; row < 16; row++)
+    {
+        for (col = 0; col < 16; col++)
+        {
+            /* 每行 2 字节，每字节 8 个像素 */
+            temp = font[row * 2 + col / 8];
+
+            /* PCtoLCD2002：阳码、顺向、高位在前 */
+            if (temp & (0x80 >> (col % 8)))
+                POINT_COLOR = color;
+            else
+                POINT_COLOR = bgcolor;
+
+            LCD_DrawPoint(x + col, y + row);
+        }
+    }
+
+    POINT_COLOR = old_color;
+}
+
+/**
+ * @brief  连续显示多个16x16汉字
+ * @param  x,y      起始坐标
+ * @param  str      汉字索引数组
+ * @param  len      汉字数量
+ * @param  color    字体颜色
+ * @param  bgcolor  背景颜色
+ */
+void LCD_ShowChineseString(uint16_t x, uint16_t y,
+                           const uint8_t *str, uint16_t len,
+                           uint16_t color, uint16_t bgcolor)
+{
+    uint16_t i;
+
+    if (str == NULL)
+        return;
+
+    for (i = 0; i < len; i++)
+    {
+        if (str[i] >= 26)
+            continue;
+
+        LCD_ShowChinese(x + i * 16, y,
+                        HZ_GB16[str[i]],
+                        color, bgcolor);
+    }
+}
+
+/**
+ * @brief  中英文混合显示，支持自动换行
+ * @param  x,y      起始坐标
+ * @param  str      混合字符数组
+ * @param  len      字符数量
+ * @param  color    字体颜色
+ * @param  bgcolor  背景颜色
+ */
+void LCD_ShowMixedString(uint16_t x, uint16_t y,
+                         const LCD_CharTypeDef *str,
+                         uint16_t len,
+                         uint16_t color,
+                         uint16_t bgcolor)
+{
+    uint16_t i;
+    uint16_t current_x = x;
+    uint16_t current_y = y;
+    uint8_t char_width;
+
+    if (str == NULL)
+        return;
+
+    for (i = 0; i < len; i++)
+    {
+        if (str[i].type == LCD_CHAR_ASCII)
+        {
+            char_width = 8;
+        }
+        else if (str[i].type == LCD_CHAR_CHINESE)
+        {
+            char_width = 16;
+        }
+        else
+        {
+            continue;
+        }
+
+        /* 判断是否需要换行 */
+        if (current_x + char_width > LCD_W)
+        {
+            current_x = x;
+            current_y += 16;
+        }
+
+        /* 判断是否超出屏幕高度 */
+        if (current_y + 16 > LCD_H)
+            break;
+
+        if (str[i].type == LCD_CHAR_ASCII)
+        {
+            LCD_ShowChar(current_x, current_y,
+                         (char)str[i].value,
+                         color, bgcolor);
+        }
+        else
+        {
+            if (str[i].value >= 26)
+                continue;
+
+            LCD_ShowChinese(current_x, current_y,
+                            HZ_GB16[str[i].value],
+                            color, bgcolor);
+        }
+
+        current_x += char_width;
+    }
+}
+
+void LCD_ShowMixedStringEx(uint16_t x, uint16_t y,
+                           const LCD_CharTypeDef *str,
+                           uint16_t len,
+                           uint8_t char_spacing,
+                           uint8_t line_spacing,
+                           uint16_t color,
+                           uint16_t bgcolor)
+{
+    uint16_t i;
+    uint16_t current_x = x;
+    uint16_t current_y = y;
+    uint8_t char_width;
+    uint16_t line_height = 16 + line_spacing;
+
+    if (str == NULL)
+        return;
+
+    for (i = 0; i < len; i++)
+    {
+        if (str[i].type == LCD_CHAR_ASCII)
+        {
+            char_width = 8;
+        }
+        else if (str[i].type == LCD_CHAR_CHINESE)
+        {
+            char_width = 16;
+        }
+        else
+        {
+            continue;
+        }
+
+        /* 判断是否需要换行 */
+        if (current_x + char_width > LCD_W)
+        {
+            current_x = x;
+            current_y += line_height;
+        }
+
+        /* 判断是否超出屏幕高度 */
+        if (current_y + 16 > LCD_H)
+            break;
+
+        if (str[i].type == LCD_CHAR_ASCII)
+        {
+            LCD_ShowChar(current_x, current_y,
+                         (char)str[i].value,
+                         color, bgcolor);
+        }
+        else
+        {
+            if (str[i].value >= 26)
+                continue;
+
+            LCD_ShowChinese(current_x, current_y,
+                            HZ_GB16[str[i].value],
+                            color, bgcolor);
+        }
+
+        current_x += char_width + char_spacing;
+    }
+}
+
+void LCD_ShowMixedStringCenter(uint16_t center_x, uint16_t y,
+                               const LCD_CharTypeDef *str,
+                               uint16_t len,
+                               uint8_t char_spacing,
+                               uint16_t color,
+                               uint16_t bgcolor)
+{
+    uint16_t i;
+    uint16_t total_width = 0;
+    uint16_t start_x;
+
+    if (str == NULL || len == 0)
+        return;
+
+    /* 第一次遍历：计算字符串总宽度 */
+    for (i = 0; i < len; i++)
+    {
+        if (str[i].type == LCD_CHAR_ASCII)
+        {
+            total_width += 8;
+        }
+        else if (str[i].type == LCD_CHAR_CHINESE)
+        {
+            if (str[i].value >= 26)
+                continue;
+
+            total_width += 16;
+        }
+        else
+        {
+            continue;
+        }
+
+        /* 最后一个有效字符不增加字符间距 */
+        if (i < len - 1)
+            total_width += char_spacing;
+    }
+
+    /* 计算居中起始坐标 */
+    if (total_width >= LCD_W)
+        start_x = 0;
+    else if (center_x >= total_width / 2)
+        start_x = center_x - total_width / 2;
+    else
+        start_x = 0;
+
+    /* 第二次遍历：绘制字符串 */
+    LCD_ShowMixedStringEx(start_x, y,
+                          str, len,
+                          char_spacing, 0,
+                          color, bgcolor);
+}
+
+void LCD_ShowMixedStringRight(uint16_t right_x, uint16_t y,
+                              const LCD_CharTypeDef *str,
+                              uint16_t len,
+                              uint8_t char_spacing,
+                              uint16_t color,
+                              uint16_t bgcolor)
+{
+    uint16_t i;
+    uint16_t total_width = 0;
+    uint16_t start_x;
+
+    if (str == NULL || len == 0)
+        return;
+
+    /* 第一次遍历：计算字符串总宽度 */
+    for (i = 0; i < len; i++)
+    {
+        if (str[i].type == LCD_CHAR_ASCII)
+        {
+            total_width += 8;
+        }
+        else if (str[i].type == LCD_CHAR_CHINESE)
+        {
+            if (str[i].value >= 26)
+                continue;
+
+            total_width += 16;
+        }
+        else
+        {
+            continue;
+        }
+
+        if (i < len - 1)
+            total_width += char_spacing;
+    }
+
+    /* 计算右对齐起始坐标 */
+    if (total_width > right_x)
+        start_x = 0;
+    else
+        start_x = right_x - total_width;
+
+    /* 绘制字符串 */
+    LCD_ShowMixedStringEx(start_x, y,
+                          str, len,
+                          char_spacing, 0,
+                          color, bgcolor);
+}
+
+/**
+ * @brief  显示 ASCII 字符串
+ * @param  x       起始 X 坐标
+ * @param  y       起始 Y 坐标
+ * @param  str     字符串指针
+ * @param  color   字体颜色
+ * @param  bgcolor 背景颜色
+ */
+void LCD_ShowString(uint16_t x, uint16_t y, const char *str,
+                    uint16_t color, uint16_t bgcolor)
+{
+    uint16_t start_x = x;
+
+    if (str == NULL)
+        return;
+
+    while (*str != '\0')
+    {
+        /* 换行处理 */
+        if (*str == '\n')
+        {
+            x = start_x;
+            y += 16;
+            str++;
+            continue;
+        }
+
+        /* 只显示可打印 ASCII 字符 */
+        if (*str >= 32 && *str <= 126)
+        {
+            /* 防止字符超出屏幕右边界 */
+            if (x > LCD_W - 8)
+            {
+                x = start_x;
+                y += 16;
+            }
+
+            /* 防止字符超出屏幕下边界 */
+            if (y > LCD_H - 16)
+                return;
+
+            LCD_ShowChar(x, y, *str, color, bgcolor);
+            x += 8;
+        }
+
+        str++;
+    }
 }
 
 /**
