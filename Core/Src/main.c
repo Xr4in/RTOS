@@ -108,35 +108,108 @@ int main(void)
   /* We should never get here as control is now taken by the scheduler */
  /* 清屏 */
 LCD_Clear(WHITE);
+uint16_t old_x = 0;
+uint16_t old_y = 0;
+uint8_t has_old_point = 0;
 
+/*==========================================================
+ * 五点触摸校准准星
+ * 屏幕逻辑分辨率：320 × 240
+ *==========================================================*/
+
+/* 左上角：20, 20 */
+LCD_Fill(15, 19, 25, 20, BLACK);
+LCD_Fill(19, 15, 20, 25, BLACK);
+
+/* 右上角：299, 20 */
+LCD_Fill(294, 19, 304, 20, BLACK);
+LCD_Fill(298, 15, 299, 25, BLACK);
+
+/* 左下角：20, 219 */
+LCD_Fill(15, 218, 25, 219, BLACK);
+LCD_Fill(19, 214, 20, 224, BLACK);
+
+/* 右下角：299, 219 */
+LCD_Fill(294, 218, 304, 219, BLACK);
+LCD_Fill(298, 214, 299, 224, BLACK);
+
+/* 中心：160, 120 */
+LCD_Fill(145, 119, 155, 120, BLACK);
+LCD_Fill(165, 119, 175, 120, BLACK);
+LCD_Fill(159, 105, 160, 115, BLACK);
+LCD_Fill(159, 125, 160, 135, BLACK);
+
+/* 显示坐标标签 */
+LCD_ShowString(50, 10, "X:", BLACK, WHITE);
+LCD_ShowString(50, 30, "Y:", BLACK, WHITE);
 /* 显示测试标题 */
-LCD_ShowString(10, 10, "Touch Test", BLACK, WHITE);
+// LCD_ShowString(10, 10, "Touch Test", BLACK, WHITE);
 
-/* 显示 X、Y 标签 */
-LCD_ShowString(10, 50, "X:", BLACK, WHITE);
-LCD_ShowString(10, 80, "Y:", BLACK, WHITE);
+// /* 显示 X、Y 标签 */
+// LCD_ShowString(10, 50, "X:", BLACK, WHITE);
+// LCD_ShowString(10, 80, "Y:", BLACK, WHITE);
 
-/* 显示触摸状态 */
-LCD_ShowString(10, 110, "Touch: Testing", BLACK, WHITE);
+// /* 显示触摸状态 */
+// LCD_ShowString(10, 110, "Touch: Testing", BLACK, WHITE);
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
     /* USER CODE END WHILE */
-    uint16_t raw_x = 0;
-    uint16_t raw_y = 0;
+    uint16_t lcd_x = 0;
+    uint16_t lcd_y = 0;
 
-    /* 读取滤波后的原始坐标 */
-    XPT2046_ReadXY_Filtered(&raw_x, &raw_y);
+    uint16_t x1, y1, x2, y2;
 
-    /* 显示原始 ADC 数据 */
-    LCD_ShowString(10, 10, "Raw X:", BLACK, WHITE);
-    LCD_ShowNum(90, 10, raw_x, 4, BLUE, WHITE);
+    /* 检测是否按下触摸屏 */
+    if (HAL_GPIO_ReadPin(TP_IRQ_GPIO_Port, TP_IRQ_Pin) == GPIO_PIN_RESET)
+    {
+        XPT2046_GetPoint(&lcd_x, &lcd_y);
 
-    LCD_ShowString(10, 40, "Raw Y:", BLACK, WHITE);
-    LCD_ShowNum(90, 40, raw_y, 4, BLUE, WHITE);
+        /* 显示当前触摸坐标 */
+        LCD_ShowNum(35, 10, lcd_x, 3, BLACK, WHITE);
+        LCD_ShowNum(35, 30, lcd_y, 3, BLACK, WHITE);
 
-    HAL_Delay(50);
+        /* 擦除上一次红点 */
+        if (has_old_point)
+        {
+            x1 = (old_x > 2) ? old_x - 2 : 0;
+            y1 = (old_y > 2) ? old_y - 2 : 0;
+            x2 = (old_x < 317) ? old_x + 2 : 319;
+            y2 = (old_y < 237) ? old_y + 2 : 239;
+
+            LCD_Fill(x1, y1, x2, y2, WHITE);
+        }
+
+        /* 绘制当前红点 */
+        x1 = (lcd_x > 2) ? lcd_x - 2 : 0;
+        y1 = (lcd_y > 2) ? lcd_y - 2 : 0;
+        x2 = (lcd_x < 317) ? lcd_x + 2 : 319;
+        y2 = (lcd_y < 237) ? lcd_y + 2 : 239;
+
+        LCD_Fill(x1, y1, x2, y2, RED);
+
+        old_x = lcd_x;
+        old_y = lcd_y;
+        has_old_point = 1;
+    }
+    else
+    {
+        /* 松开触控笔后擦除红点 */
+        if (has_old_point)
+        {
+            x1 = (old_x > 2) ? old_x - 2 : 0;
+            y1 = (old_y > 2) ? old_y - 2 : 0;
+            x2 = (old_x < 317) ? old_x + 2 : 319;
+            y2 = (old_y < 237) ? old_y + 2 : 239;
+
+            LCD_Fill(x1, y1, x2, y2, WHITE);
+
+            has_old_point = 0;
+        }
+    }
+
+    HAL_Delay(30);
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */

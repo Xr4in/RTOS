@@ -168,35 +168,55 @@ void XPT2046_GetPoint(uint16_t *x, uint16_t *y)
     uint16_t raw_x;
     uint16_t raw_y;
 
+    float lcd_x;
+    float lcd_y;
+    float corrected_x;
+    float corrected_y;
+
     if ((x == NULL) || (y == NULL))
         return;
 
-    XPT2046_ReadXY(&raw_x, &raw_y);
+    /* 读取五次采样滤波后的原始数据 */
+    XPT2046_ReadXY_Filtered(&raw_x, &raw_y);
 
-    /*
-     * 屏幕横屏 320×240：
-     * LCD_X 对应 Raw_Y，且反向
-     * LCD_Y 对应 Raw_X，且反向
-     *
-     * 初步校准范围：
-     * Raw_Y：左侧 3675，右侧 435
-     * Raw_X：上侧 480，下侧 3500
-     */
+    /* 二维仿射校准 */
+    /* 第一级：原始 ADC 坐标转换 */
+    lcd_x = 0.0008301945f * raw_x
+          - 0.0934736635f * raw_y
+          + 363.749253f;
 
-    if (raw_y >= 3675)
-        *x = 0;
-    else if (raw_y <= 435)
-        *x = 319;
-    else
-        *x = (uint32_t)(3675 - raw_y) * 319 / (3675 - 435);
+    lcd_y = 0.0702099979f * raw_x
+          - 0.0011237178f * raw_y
+          - 26.3064839f;
 
-    if (raw_x <= 480)
-        *y = 0;
-    else if (raw_x >= 3500)
-        *y = 239;
-    else
-        *y = (uint32_t)(raw_x - 480) * 239 / (3500 - 480);
+
+    /* 第二级：根据五点实测数据进行误差修正 */
+    corrected_x = 0.96057713f * lcd_x
+                - 0.01130440f * lcd_y
+                + 5.32494609f;
+
+    corrected_y = -0.01450827f * lcd_x
+                + 0.93663354f * lcd_y
+                + 11.05292895f;
+
+    lcd_x = corrected_x;
+    lcd_y = corrected_y;
+
+    /* 限制坐标范围 */
+    if (lcd_x < 0)
+        lcd_x = 0;
+    else if (lcd_x > 319)
+        lcd_x = 319;
+
+    if (lcd_y < 0)
+        lcd_y = 0;
+    else if (lcd_y > 239)
+        lcd_y = 239;
+
+    *x = (uint16_t)(lcd_x + 0.5f);
+    *y = (uint16_t)(lcd_y + 0.5f);
 }
+
 
 /**
  * @brief 对5次ADC采样进行排序，丢弃最大值和最小值后取平均
