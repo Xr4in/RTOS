@@ -21,12 +21,14 @@
 #include "cmsis_os.h"
 #include "spi.h"
 #include "gpio.h"
+
+/* Private includes ----------------------------------------------------------*/
+/* USER CODE BEGIN Includes */
 #include "lcd.h"
 #include "delay.h"
 #include "xpt2046.h"
-/* Private includes ----------------------------------------------------------*/
-/* USER CODE BEGIN Includes */
-
+#include "lvgl.h"
+#include "lv_port_disp.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -61,7 +63,24 @@ void MX_FREERTOS_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+/* 创建 LVGL 测试按钮 */
+static void LV_Test_Create(void)
+{
+    lv_obj_t *btn;
+    lv_obj_t *label;
 
+    /* 创建按钮 */
+    btn = lv_btn_create(lv_scr_act());
+
+    /* 设置按钮位置和尺寸 */
+    lv_obj_set_size(btn, 140, 60);
+    lv_obj_center(btn);
+
+    /* 创建按钮文字 */
+    label = lv_label_create(btn);
+    lv_label_set_text(label, "LVGL OK");
+    lv_obj_center(label);
+}
 /* USER CODE END 0 */
 
 /**
@@ -95,8 +114,18 @@ int main(void)
   MX_GPIO_Init();
   MX_SPI3_Init();
   /* USER CODE BEGIN 2 */
+  /* 初始化 LCD */
   LCD_Init();
-  XPT2046_Init();  /* 初始化 XPT2046 触摸驱动 */
+
+  /* 初始化 LVGL */
+  lv_init();
+
+  /* 初始化 LVGL 显示驱动 */
+  LV_Port_Disp_Init();
+  /* 创建 LVGL 测试按钮 */
+  LV_Test_Create();
+  //XPT2046_Init();  /* 初始化 XPT2046 触摸驱动 */
+  //LCD_RGB565_Test(); /* RGB565 连续写入测试 */
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -107,7 +136,7 @@ int main(void)
 
   /* We should never get here as control is now taken by the scheduler */
  /* 清屏 */
-LCD_Clear(WHITE);
+// LCD_Clear(WHITE);
 
 
 // /*==========================================================
@@ -154,48 +183,50 @@ LCD_Clear(WHITE);
   while (1)
   {
     /* USER CODE END WHILE */
-    /* 触摸数据 */
-    XPT2046_Data touch;
+    // /* 触摸数据 */
+    // XPT2046_Data touch;
 
-    /* 扫描触摸状态 */
-    XPT2046_Scan();
+    // /* 扫描触摸状态 */
+    // XPT2046_Scan();
 
-    /* 获取触摸状态和坐标 */
-    XPT2046_GetData(&touch);
+    // /* 获取触摸状态和坐标 */
+    // XPT2046_GetData(&touch);
 
-    switch (touch.state)
-    {
-        case TOUCH_PRESS:
-            LCD_ShowString(10, 10, "PRESS  ", BLACK, WHITE);
-            break;
+    // switch (touch.state)
+    // {
+    //     case TOUCH_PRESS:
+    //         LCD_ShowString(10, 10, "PRESS  ", BLACK, WHITE);
+    //         break;
 
-        case TOUCH_MOVE:
-            LCD_ShowString(10, 10, "MOVE   ", BLACK, WHITE);
-            break;
+    //     case TOUCH_MOVE:
+    //         LCD_ShowString(10, 10, "MOVE   ", BLACK, WHITE);
+    //         break;
 
-        case TOUCH_UP:
-            LCD_ShowString(10, 10, "UP     ", BLACK, WHITE);
-            break;
+    //     case TOUCH_UP:
+    //         LCD_ShowString(10, 10, "UP     ", BLACK, WHITE);
+    //         break;
 
-        case TOUCH_RELEASE:
-            LCD_ShowString(10, 10, "RELEASE", BLACK, WHITE);
-            break;
+    //     case TOUCH_RELEASE:
+    //         LCD_ShowString(10, 10, "RELEASE", BLACK, WHITE);
+    //         break;
 
-        default:
-            break;
-    }
+    //     default:
+    //         break;
+    // }
 
-    /* 按下或移动时显示坐标 */
-    if ((touch.state == TOUCH_PRESS) ||
-       (touch.state == TOUCH_MOVE))
-      {
-        LCD_ShowNum(50, 40, touch.x, 3, BLACK, WHITE);
-        LCD_ShowNum(50, 60, touch.y, 3, BLACK, WHITE);
+    // /* 按下或移动时显示坐标 */
+    // if ((touch.state == TOUCH_PRESS) ||
+    //    (touch.state == TOUCH_MOVE))
+    //   {
+    //     LCD_ShowNum(50, 40, touch.x, 3, BLACK, WHITE);
+    //     LCD_ShowNum(50, 60, touch.y, 3, BLACK, WHITE);
     
-      }
+    //   }
 
-    HAL_Delay(5);
+    // HAL_Delay(5);
     /* USER CODE BEGIN 3 */
+    lv_timer_handler();
+    HAL_Delay(5);
   }
   /* USER CODE END 3 */
 }
@@ -246,7 +277,10 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-
+void HAL_SYSTICK_Callback(void)
+{
+    lv_tick_inc(1);
+}
 /* USER CODE END 4 */
 
 /**

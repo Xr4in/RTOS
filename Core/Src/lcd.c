@@ -516,6 +516,66 @@ void LCD_Fill(uint16_t x1, uint16_t y1,
     LCD_CS_High();
 }
 
+/**
+ * @brief 连续写入 RGB565 像素数据
+ *
+ * LVGL 将颜色数据按 RGB565、行优先顺序传入。
+ * ILI9341 使用 8 位 SPI，因此需要将每个像素拆成高低两个字节发送。
+ */
+void LCD_WriteRGB565Buffer(uint16_t x1, uint16_t y1,
+                           uint16_t x2, uint16_t y2,
+                           const uint16_t *pixels)
+{
+    uint32_t pixel_count;
+    uint32_t i;
+    uint16_t tx_count;
+    uint8_t tx_buf[512];
+
+    /* 参数检查 */
+    if (pixels == NULL)
+    {
+        return;
+    }
+
+    if (x1 > x2 || y1 > y2)
+    {
+        return;
+    }
+
+    if (x2 >= LCD_W || y2 >= LCD_H)
+    {
+        return;
+    }
+
+    /* 计算总像素数量 */
+    pixel_count = (uint32_t)(x2 - x1 + 1) *
+                  (uint32_t)(y2 - y1 + 1);
+
+    /* 设置显示窗口：沿用现有横屏坐标映射 */
+    LCD_SetWindows(y1, x1, y2, x2);
+
+    /* 开始连续发送像素数据 */
+    LCD_CS_Low();
+    LCD_DC_Write(1);
+
+    while (pixel_count > 0)
+    {
+        tx_count = (pixel_count > 256U) ? 256U : (uint16_t)pixel_count;
+
+        for (i = 0; i < tx_count; i++)
+        {
+            tx_buf[i * 2U]     = (uint8_t)(*pixels >> 8);
+            tx_buf[i * 2U + 1U] = (uint8_t)(*pixels & 0xFF);
+            pixels++;
+        }
+
+        HAL_SPI_Transmit(&hspi3, tx_buf, tx_count * 2U, HAL_MAX_DELAY);
+
+        pixel_count -= tx_count;
+    }
+
+    LCD_CS_High();
+}
 
 /*==============================================================================
  * 7. ASCII字符及数字显示

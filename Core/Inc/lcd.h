@@ -211,4 +211,14 @@ void LCD_ShowMixedStringRight(uint16_t right_x, uint16_t y,
                               uint16_t color,
                               uint16_t bgcolor);
 
+/**
+ * @brief 连续写入 RGB565 像素数据
+ * @param x1,y1 左上角坐标
+ * @param x2,y2 右下角坐标（包含）
+ * @param pixels 连续 RGB565 像素数组，按行排列
+ */
+void LCD_WriteRGB565Buffer(uint16_t x1, uint16_t y1,
+                           uint16_t x2, uint16_t y2,
+                           const uint16_t *pixels);
+
 #endif /* __LCD_H */
