@@ -1,4 +1,4 @@
-
+//LVGL 显示驱动接口
 #include "lv_port_disp.h"
 #include "lcd.h"
 

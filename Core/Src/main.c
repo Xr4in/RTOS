@@ -29,6 +29,8 @@
 #include "xpt2046.h"
 #include "lvgl.h"
 #include "lv_port_disp.h"
+#include "lv_port_indev.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -63,24 +65,68 @@ void MX_FREERTOS_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-/* 创建 LVGL 测试按钮 */
+
+/*==========================================================
+ * LVGL 触摸综合测试
+ *==========================================================*/
+
+static uint32_t lv_test_click_count = 0;
+
+/* 按钮触摸事件 */
+static void LV_Test_Button_Event(lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+
+    lv_obj_t *btn = lv_event_get_target(e);
+    lv_obj_t *label = lv_obj_get_child(btn, 0);
+
+    if (code == LV_EVENT_PRESSED)
+    {
+        lv_label_set_text(label, "PRESSED");
+    }
+    else if (code == LV_EVENT_RELEASED)
+    {
+        lv_label_set_text(label, "RELEASED");
+    }
+    else if (code == LV_EVENT_CLICKED)
+    {
+        lv_test_click_count++;
+
+        lv_label_set_text_fmt(label,
+                              "CLICKED: %lu",
+                              (unsigned long)lv_test_click_count);
+    }
+}
+
+/* 创建 LVGL 综合测试界面 */
 static void LV_Test_Create(void)
 {
     lv_obj_t *btn;
     lv_obj_t *label;
+    lv_obj_t *title;
 
-    /* 创建按钮 */
+    /* 测试标题 */
+    title = lv_label_create(lv_scr_act());
+    lv_label_set_text(title, "Touch Test");
+    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 20);
+
+    /* 创建测试按钮 */
     btn = lv_btn_create(lv_scr_act());
-
-    /* 设置按钮位置和尺寸 */
-    lv_obj_set_size(btn, 140, 60);
+    lv_obj_set_size(btn, 160, 70);
     lv_obj_center(btn);
+
+    /* 注册全部触摸事件 */
+    lv_obj_add_event_cb(btn,
+                        LV_Test_Button_Event,
+                        LV_EVENT_ALL,
+                        NULL);
 
     /* 创建按钮文字 */
     label = lv_label_create(btn);
-    lv_label_set_text(label, "LVGL OK");
+    lv_label_set_text(label, "READY");
     lv_obj_center(label);
 }
+
 /* USER CODE END 0 */
 
 /**
@@ -117,15 +163,21 @@ int main(void)
   /* 初始化 LCD */
   LCD_Init();
 
+  /* 初始化 XPT2046 */
+  XPT2046_Init();
+
   /* 初始化 LVGL */
   lv_init();
 
   /* 初始化 LVGL 显示驱动 */
   LV_Port_Disp_Init();
+
+  /* 初始化 LVGL 触摸输入 */
+  LV_Port_Indev_Init();
+
   /* 创建 LVGL 测试按钮 */
   LV_Test_Create();
-  //XPT2046_Init();  /* 初始化 XPT2046 触摸驱动 */
-  //LCD_RGB565_Test(); /* RGB565 连续写入测试 */
+  
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -225,7 +277,12 @@ int main(void)
 
     // HAL_Delay(5);
     /* USER CODE BEGIN 3 */
+    /* 扫描 XPT2046，更新触摸状态和坐标缓存 */
+    XPT2046_Scan();
+
+    /* 处理 LVGL 定时器和输入设备 */
     lv_timer_handler();
+
     HAL_Delay(5);
   }
   /* USER CODE END 3 */
@@ -277,10 +334,6 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-void HAL_SYSTICK_Callback(void)
-{
-    lv_tick_inc(1);
-}
 /* USER CODE END 4 */
 
 /**
@@ -299,6 +352,11 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
   if (htim->Instance == TIM7)
   {
     HAL_IncTick();
+    /*
+     * 本工程由 CubeMX 将 HAL 时基配置为 TIM7，SysTick 不承担 1 ms 时基。
+     * LVGL 的定时器和输入轮询依赖该 tick 递增，因此必须与 HAL tick 同步推进。
+     */
+    lv_tick_inc(1);
   }
   /* USER CODE BEGIN Callback 1 */
 
