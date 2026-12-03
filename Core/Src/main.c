@@ -55,6 +55,13 @@
 /* XPT2046 原始 ADC 数据 */
 uint16_t touch_x = 0;
 uint16_t touch_y = 0;
+
+/* 模拟传感器数据 */
+static int16_t test_temperature = 256;
+static uint16_t test_humidity = 623;
+
+/* 数据刷新计时 */
+static uint32_t data_update_tick = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -118,7 +125,13 @@ int main(void)
 
   /* 初始化温湿度网关主界面 */
   LV_App_Init();
-  
+  /* 动态数据更新测试 */
+  LV_App_SetTemperature(256);  // 25.6℃
+  LV_App_SetHumidity(623);     // 62.3%
+
+  LV_App_SetWifiStatus(1);     // Wi-Fi 已连接
+  LV_App_SetMqttStatus(1);     // MQTT 已连接
+  LV_App_SetRS485Status(1);    // RS485 通信正常
   /* USER CODE END 2 */
 
   /* Init scheduler */
@@ -177,11 +190,29 @@ int main(void)
 
     // HAL_Delay(5);
     /* USER CODE BEGIN 3 */
-    /* 扫描 XPT2046，更新触摸状态和坐标缓存 */
+    /* 扫描触摸输入 */
     XPT2046_Scan();
 
     /* 处理 LVGL 定时器和输入设备 */
     lv_timer_handler();
+
+    /* 每隔 1 秒刷新一次模拟数据 */
+    if (HAL_GetTick() - data_update_tick >= 1000)
+    {
+        data_update_tick = HAL_GetTick();
+
+        test_temperature += 1;
+        test_humidity += 2;
+
+        if (test_temperature > 300)
+            test_temperature = 256;
+
+        if (test_humidity > 800)
+            test_humidity = 623;
+
+        LV_App_SetTemperature(test_temperature);
+        LV_App_SetHumidity(test_humidity);
+    }
 
     HAL_Delay(5);
   }

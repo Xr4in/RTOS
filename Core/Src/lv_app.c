@@ -1,4 +1,4 @@
-
+// 温湿度网关主界面实现
 #include "lv_app.h"
 
 /*==========================================================
@@ -11,6 +11,17 @@
 #define COLOR_TEMP     0xFFB347
 #define COLOR_HUMI     0x42C8E8
 #define COLOR_GREEN    0x45D483
+#define COLOR_RED      0xFF5555
+
+/*==========================================================
+ * 界面控件指针
+ *==========================================================*/
+static lv_obj_t *temp_value_label = NULL;
+static lv_obj_t *humi_value_label = NULL;
+
+static lv_obj_t *wifi_status_label = NULL;
+static lv_obj_t *mqtt_status_label = NULL;
+static lv_obj_t *rs485_status_label = NULL;
 
 /*==========================================================
  * 创建普通标签
@@ -31,6 +42,7 @@ static lv_obj_t *LV_App_Create_Label(lv_obj_t *parent,
 
 /*==========================================================
  * 创建数据卡片
+ * 返回数据数值标签，方便后续动态更新
  *==========================================================*/
 static lv_obj_t *LV_App_Create_Card(lv_obj_t *parent,
                                     lv_coord_t x,
@@ -70,7 +82,7 @@ static lv_obj_t *LV_App_Create_Card(lv_obj_t *parent,
 
     lv_obj_align(value_label, LV_ALIGN_CENTER, 0, 12);
 
-    return card;
+    return value_label;
 }
 
 /*==========================================================
@@ -81,9 +93,7 @@ void LV_App_Init(void)
     lv_obj_t *screen;
     lv_obj_t *header;
     lv_obj_t *title;
-    lv_obj_t *wifi;
     lv_obj_t *footer;
-    lv_obj_t *footer_label;
 
     screen = lv_scr_act();
 
@@ -115,25 +125,29 @@ void LV_App_Init(void)
 
     lv_obj_align(title, LV_ALIGN_LEFT_MID, 12, 0);
 
-    wifi = LV_App_Create_Label(header,
-                               "Wi-Fi: OFF",
-                               COLOR_GRAY,
-                               &lv_font_montserrat_14);
+    wifi_status_label = LV_App_Create_Label(
+                            header,
+                            "Wi-Fi: OFF",
+                            COLOR_GRAY,
+                            &lv_font_montserrat_14);
 
-    lv_obj_align(wifi, LV_ALIGN_RIGHT_MID, -12, 0);
+    lv_obj_align(wifi_status_label,
+                 LV_ALIGN_RIGHT_MID, -12, 0);
 
     /*---------------- 温湿度数据显示区 ----------------*/
-    LV_App_Create_Card(screen,
-                       10,
-                       "TEMPERATURE",
-                       COLOR_TEMP,
-                       "--.- C");
+    temp_value_label = LV_App_Create_Card(
+                           screen,
+                           10,
+                           "TEMPERATURE",
+                           COLOR_TEMP,
+                           "--.- C");
 
-    LV_App_Create_Card(screen,
-                       166,
-                       "HUMIDITY",
-                       COLOR_HUMI,
-                       "-- %");
+    humi_value_label = LV_App_Create_Card(
+                           screen,
+                           166,
+                           "HUMIDITY",
+                           COLOR_HUMI,
+                           "--.- %");
 
     /*---------------- 底部通信状态栏 ----------------*/
     footer = lv_obj_create(screen);
@@ -150,11 +164,133 @@ void LV_App_Init(void)
 
     lv_obj_clear_flag(footer, LV_OBJ_FLAG_SCROLLABLE);
 
-    footer_label = LV_App_Create_Label(
-                       footer,
-                       "RS485: WAIT   MQTT: OFFLINE",
-                       COLOR_GREEN,
-                       &lv_font_montserrat_14);
+    rs485_status_label = LV_App_Create_Label(
+                             footer,
+                             "RS485: WAIT",
+                             COLOR_GRAY,
+                             &lv_font_montserrat_14);
 
-    lv_obj_center(footer_label);
+    lv_obj_align(rs485_status_label,
+                 LV_ALIGN_LEFT_MID, 10, 0);
+
+    mqtt_status_label = LV_App_Create_Label(
+                            footer,
+                            "MQTT: OFF",
+                            COLOR_GRAY,
+                            &lv_font_montserrat_14);
+
+    lv_obj_align(mqtt_status_label,
+                 LV_ALIGN_RIGHT_MID, -10, 0);
+}
+
+/*==========================================================
+ * 更新温度
+ * 输入单位：0.1℃
+ *==========================================================*/
+void LV_App_SetTemperature(int16_t temperature_x10)
+{
+    int32_t value;
+
+    if (temp_value_label == NULL)
+        return;
+
+    value = temperature_x10;
+
+    if (value < 0)
+    {
+        value = -value;
+
+        lv_label_set_text_fmt(temp_value_label,
+                              "-%ld.%ld C",
+                              (long)(value / 10),
+                              (long)(value % 10));
+    }
+    else
+    {
+        lv_label_set_text_fmt(temp_value_label,
+                              "%ld.%ld C",
+                              (long)(value / 10),
+                              (long)(value % 10));
+    }
+}
+
+/*==========================================================
+ * 更新湿度
+ * 输入单位：0.1%
+ *==========================================================*/
+void LV_App_SetHumidity(uint16_t humidity_x10)
+{
+    if (humi_value_label == NULL)
+        return;
+
+    lv_label_set_text_fmt(humi_value_label,
+                          "%u.%u %%",
+                          (unsigned int)(humidity_x10 / 10),
+                          (unsigned int)(humidity_x10 % 10));
+}
+
+/*==========================================================
+ * 更新 Wi-Fi 状态
+ *==========================================================*/
+void LV_App_SetWifiStatus(uint8_t connected)
+{
+    if (wifi_status_label == NULL)
+        return;
+
+    if (connected)
+    {
+        lv_label_set_text(wifi_status_label, "Wi-Fi: ON");
+        lv_obj_set_style_text_color(
+            wifi_status_label, lv_color_hex(COLOR_GREEN), 0);
+    }
+    else
+    {
+        lv_label_set_text(wifi_status_label, "Wi-Fi: OFF");
+        lv_obj_set_style_text_color(
+            wifi_status_label, lv_color_hex(COLOR_GRAY), 0);
+    }
+}
+
+/*==========================================================
+ * 更新 MQTT 状态
+ *==========================================================*/
+void LV_App_SetMqttStatus(uint8_t connected)
+{
+    if (mqtt_status_label == NULL)
+        return;
+
+    if (connected)
+    {
+        lv_label_set_text(mqtt_status_label, "MQTT: ON");
+        lv_obj_set_style_text_color(
+            mqtt_status_label, lv_color_hex(COLOR_GREEN), 0);
+    }
+    else
+    {
+        lv_label_set_text(mqtt_status_label, "MQTT: OFF");
+        lv_obj_set_style_text_color(
+            mqtt_status_label, lv_color_hex(COLOR_GRAY), 0);
+    }
+}
+
+/*==========================================================
+ * 更新 RS485 状态
+ *==========================================================*/
+void LV_App_SetRS485Status(uint8_t connected)
+{
+    if (rs485_status_label == NULL)
+        return;
+
+    if (connected)
+    {
+        lv_label_set_text(rs485_status_label, "RS485: OK");
+        lv_obj_set_style_text_color(
+            rs485_status_label, lv_color_hex(COLOR_GREEN), 0);
+    }
+    else
+    {
+        lv_label_set_text(rs485_status_label, "RS485: WAIT");
+        lv_obj_set_style_text_color(
+            rs485_status_label, lv_color_hex(COLOR_GRAY), 0);
+    }
 }
