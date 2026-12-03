@@ -1,6 +1,17 @@
-
 #include "xpt2046.h"
 #include "delay.h"
+
+/*==========================================================
+ * 触摸状态管理
+ *==========================================================*/
+static XPT2046_State touch_state = TOUCH_RELEASE;
+
+/* EXTI 捕获到的触摸按下事件 */
+static volatile uint8_t touch_press_event = 0;
+
+/* 最近一次有效触摸坐标 */
+static uint16_t touch_x = 0;
+static uint16_t touch_y = 0;
 
 /*==========================================================
  * GPIO 模拟 SPI
@@ -143,6 +154,18 @@ void XPT2046_Init(void)
 }
 
 /**
+ * @brief GPIO 外部中断回调
+ * @note PB9 下降沿表示触摸按下
+ */
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+    if (GPIO_Pin == TP_IRQ_Pin)
+    {
+        touch_press_event = 1;
+    }
+}
+
+/**
  * @brief 读取 X、Y 两个方向的 ADC 原始数据
  * @param x X 方向原始数据指针
  * @param y Y 方向原始数据指针
@@ -262,4 +285,99 @@ void XPT2046_ReadXY_Filtered(uint16_t *x, uint16_t *y)
 
     *x = XPT2046_ReadAverage(XPT2046_CMD_RDX);
     *y = XPT2046_ReadAverage(XPT2046_CMD_RDY);
+}
+
+/**
+ * @brief 扫描触摸状态并更新坐标缓存
+ */
+void XPT2046_Scan(void)
+{
+    static uint8_t stable_pressed = 0;
+    static uint8_t release_count = 0;
+
+    uint8_t press_event;
+
+    /* 安全读取并清除中断事件标志 */
+    __disable_irq();
+
+    press_event = touch_press_event;
+    touch_press_event = 0;
+
+    __enable_irq();
+
+    /* 捕获到新的按下事件 */
+    if ((stable_pressed == 0) && (press_event != 0))
+    {
+        stable_pressed = 1;
+        touch_state = TOUCH_PRESS;
+
+        /* 更新坐标缓存 */
+        XPT2046_GetPoint(&touch_x, &touch_y);
+
+        return;
+    }
+
+    /* 当前处于按下状态 */
+    if (stable_pressed)
+    {
+        /* PB9 高电平表示已经松开 */
+        if (HAL_GPIO_ReadPin(TP_IRQ_GPIO_Port,
+                     TP_IRQ_Pin) == GPIO_PIN_SET)
+        {
+             if (release_count < 3)
+            {
+                release_count++;
+            }
+
+            /* 连续3次检测到高电平，确认松开 */
+            if (release_count >= 3)
+            {
+                stable_pressed = 0;
+                touch_state = TOUCH_UP;
+                release_count = 0;
+            }
+            else
+            {
+                touch_state = TOUCH_MOVE;
+            }
+        }
+        else
+        {
+            /* 重新检测到低电平，清除松开计数 */
+            release_count = 0;
+
+            touch_state = TOUCH_MOVE;
+
+            /* 持续触摸时更新坐标缓存 */
+            XPT2046_GetPoint(&touch_x, &touch_y);
+        }
+    }
+    else
+    {
+        touch_state = TOUCH_RELEASE;
+    }
+}
+
+/**
+ * @brief 获取当前触摸状态
+ */
+XPT2046_State XPT2046_GetState(void)
+{
+    return touch_state;
+}
+
+/**
+ * @brief 获取缓存的触摸状态和坐标
+ * @param data 触摸数据结构体指针
+ */
+void XPT2046_GetData(XPT2046_Data *data)
+{
+    if (data == NULL)
+    {
+        return;
+    }
+
+    data->state = touch_state;
+    data->x = touch_x;
+    data->y = touch_y;
 }
