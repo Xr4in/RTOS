@@ -59,10 +59,10 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define LED2_Pin GPIO_PIN_1
 #define LED2_GPIO_Port GPIOA
-#define LED_GREEN_Pin GPIO_PIN_2
-#define LED_GREEN_GPIO_Port GPIOA
 #define TP_DO_Pin GPIO_PIN_4
 #define TP_DO_GPIO_Port GPIOC
+#define RS485_EN_Pin GPIO_PIN_0
+#define RS485_EN_GPIO_Port GPIOB
 #define TP_CS_Pin GPIO_PIN_1
 #define TP_CS_GPIO_Port GPIOB
 #define TP_CLK_Pin GPIO_PIN_10

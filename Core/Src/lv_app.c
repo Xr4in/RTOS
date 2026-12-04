@@ -274,23 +274,32 @@ void LV_App_SetMqttStatus(uint8_t connected)
 }
 
 /*==========================================================
- * 更新 RS485 状态
+ * 更新 RS485 发送状态
  *==========================================================*/
-void LV_App_SetRS485Status(uint8_t connected)
+void LV_App_SetRS485Status(LV_App_RS485State state)
 {
     if (rs485_status_label == NULL)
         return;
 
-    if (connected)
+    switch (state)
     {
-        lv_label_set_text(rs485_status_label, "RS485: OK");
-        lv_obj_set_style_text_color(
-            rs485_status_label, lv_color_hex(COLOR_GREEN), 0);
-    }
-    else
-    {
-        lv_label_set_text(rs485_status_label, "RS485: WAIT");
-        lv_obj_set_style_text_color(
-            rs485_status_label, lv_color_hex(COLOR_GRAY), 0);
+        case LV_APP_RS485_OK:
+            lv_label_set_text(rs485_status_label, "RS485: OK");
+            lv_obj_set_style_text_color(
+                rs485_status_label, lv_color_hex(COLOR_GREEN), 0);
+            break;
+
+        case LV_APP_RS485_ERR:
+            lv_label_set_text(rs485_status_label, "RS485: ERR");
+            lv_obj_set_style_text_color(
+                rs485_status_label, lv_color_hex(COLOR_RED), 0);
+            break;
+
+        case LV_APP_RS485_WAIT:
+        default:
+            lv_label_set_text(rs485_status_label, "RS485: WAIT");
+            lv_obj_set_style_text_color(
+                rs485_status_label, lv_color_hex(COLOR_GRAY), 0);
+            break;
     }
 }

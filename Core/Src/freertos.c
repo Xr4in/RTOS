@@ -144,12 +144,13 @@ void led1_task_handler(void *argument)
 void led2_task_handler(void *argument)
 {
   /* USER CODE BEGIN led2_task_handler */
-  /* Infinite loop */
+
   for(;;)
   {
-    HAL_GPIO_TogglePin(LED_GREEN_GPIO_Port, LED_GREEN_Pin);
+    /* 暂时不使用第二个 LED 任务 */
     osDelay(1000);
   }
+
   /* USER CODE END led2_task_handler */
 }
 

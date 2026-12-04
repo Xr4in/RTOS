@@ -20,6 +20,7 @@
 #include "main.h"
 #include "cmsis_os.h"
 #include "spi.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -31,6 +32,7 @@
 #include "lv_port_disp.h"
 #include "lv_port_indev.h"
 #include "lv_app.h"
+#include "rs485.h"
 
 /* USER CODE END Includes */
 
@@ -41,6 +43,9 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+#define APP_RS485_TEST_ENABLED       1U
+#define APP_RS485_TEST_PERIOD_MS     1000U
+#define APP_RS485_TEST_TIMEOUT_MS    50U
 
 /* USER CODE END PD */
 
@@ -62,6 +67,18 @@ static uint16_t test_humidity = 623;
 
 /* 数据刷新计时 */
 static uint32_t data_update_tick = 0;
+static uint32_t rs485_test_tick = 0;
+
+/*
+ * RS485 发送诊断量。保留为 volatile 全局变量，
+ * 便于在 Keil Watch 中观察主循环是否调用发送及 HAL 返回结果。
+ */
+volatile uint32_t g_rs485_send_count = 0;
+volatile uint32_t g_rs485_ok_count = 0;
+volatile uint32_t g_rs485_error_count = 0;
+volatile uint32_t g_rs485_timeout_count = 0;
+volatile HAL_StatusTypeDef g_rs485_last_status = HAL_ERROR;
+volatile uint32_t g_rs485_last_uart_error = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -73,7 +90,6 @@ void MX_FREERTOS_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
 
 /* USER CODE END 0 */
 
@@ -107,7 +123,10 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_SPI3_Init();
+  MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
+  RS485_Init();
+
   /* 初始化 LCD */
   LCD_Init();
 
@@ -131,65 +150,61 @@ int main(void)
 
   LV_App_SetWifiStatus(1);     // Wi-Fi 已连接
   LV_App_SetMqttStatus(1);     // MQTT 已连接
-  LV_App_SetRS485Status(1);    // RS485 通信正常
+  LV_App_SetRS485Status(LV_APP_RS485_WAIT);
+
   /* USER CODE END 2 */
 
-  /* Init scheduler */
-	//freertos����
-  //osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
-  //MX_FREERTOS_Init();
-  //osKernelStart();
+  /*
+   * 当前处于外设逐项验证阶段，不启动 FreeRTOS 调度器。
+   * 一旦 osKernelStart() 成功，程序不会返回这里；
+   * 本阶段的 LVGL、触摸、数据刷新和 RS485 测试均依赖下面的裸机主循环。
+   */
 
-  /* We should never get here as control is now taken by the scheduler */
- /* 清屏 */
-// LCD_Clear(WHITE);
-
+  /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
     /* USER CODE END WHILE */
-    // /* 触摸数据 */
-    // XPT2046_Data touch;
 
-    // /* 扫描触摸状态 */
-    // XPT2046_Scan();
-
-    // /* 获取触摸状态和坐标 */
-    // XPT2046_GetData(&touch);
-
-    // switch (touch.state)
-    // {
-    //     case TOUCH_PRESS:
-    //         LCD_ShowString(10, 10, "PRESS  ", BLACK, WHITE);
-    //         break;
-
-    //     case TOUCH_MOVE:
-    //         LCD_ShowString(10, 10, "MOVE   ", BLACK, WHITE);
-    //         break;
-
-    //     case TOUCH_UP:
-    //         LCD_ShowString(10, 10, "UP     ", BLACK, WHITE);
-    //         break;
-
-    //     case TOUCH_RELEASE:
-    //         LCD_ShowString(10, 10, "RELEASE", BLACK, WHITE);
-    //         break;
-
-    //     default:
-    //         break;
-    // }
-
-    // /* 按下或移动时显示坐标 */
-    // if ((touch.state == TOUCH_PRESS) ||
-    //    (touch.state == TOUCH_MOVE))
-    //   {
-    //     LCD_ShowNum(50, 40, touch.x, 3, BLACK, WHITE);
-    //     LCD_ShowNum(50, 60, touch.y, 3, BLACK, WHITE);
-    
-    //   }
-
-    // HAL_Delay(5);
     /* USER CODE BEGIN 3 */
+
+#if APP_RS485_TEST_ENABLED
+    if ((HAL_GetTick() - rs485_test_tick) >= APP_RS485_TEST_PERIOD_MS)
+    {
+        static const uint8_t test_data[] = "RS485 TEST 123\r\n";
+        HAL_StatusTypeDef rs485_status;
+
+        rs485_test_tick = HAL_GetTick();
+        g_rs485_send_count++;
+
+        LV_App_SetRS485Status(LV_APP_RS485_WAIT);
+
+        rs485_status = RS485_Send(test_data,
+                                  sizeof(test_data) - 1U,
+                                  APP_RS485_TEST_TIMEOUT_MS);
+
+        g_rs485_last_status = rs485_status;
+        g_rs485_last_uart_error = huart2.ErrorCode;
+
+        if (rs485_status == HAL_OK)
+        {
+            g_rs485_ok_count++;
+            LV_App_SetRS485Status(LV_APP_RS485_OK);
+        }
+        else
+        {
+            g_rs485_error_count++;
+
+            if (rs485_status == HAL_TIMEOUT)
+            {
+                g_rs485_timeout_count++;
+            }
+
+            LV_App_SetRS485Status(LV_APP_RS485_ERR);
+        }
+    }
+#endif
+
     /* 扫描触摸输入 */
     XPT2046_Scan();
 
@@ -265,6 +280,7 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+
 /* USER CODE END 4 */
 
 /**

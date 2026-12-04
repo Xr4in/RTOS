@@ -5,6 +5,14 @@
 #include "lvgl.h"
 #include <stdint.h>
 
+/* RS485 发送结果，用于区分尚未发送、发送成功和发送失败 */
+typedef enum
+{
+    LV_APP_RS485_WAIT = 0,
+    LV_APP_RS485_OK,
+    LV_APP_RS485_ERR
+} LV_App_RS485State;
+
 /* 初始化网关主界面 */
 void LV_App_Init(void);
 
@@ -20,7 +28,7 @@ void LV_App_SetWifiStatus(uint8_t connected);
 /* 更新 MQTT 状态：1 已连接，0 未连接 */
 void LV_App_SetMqttStatus(uint8_t connected);
 
-/* 更新 RS485 状态：1 通信正常，0 通信异常 */
-void LV_App_SetRS485Status(uint8_t connected);
+/* 更新 RS485 发送状态 */
+void LV_App_SetRS485Status(LV_App_RS485State state);
 
 #endif
