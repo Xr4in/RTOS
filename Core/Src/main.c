@@ -33,6 +33,7 @@
 #include "lv_port_indev.h"
 #include "lv_app.h"
 #include "rs485.h"
+#include "modbus.h"
 
 /* USER CODE END Includes */
 
@@ -43,7 +44,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define APP_RS485_TEST_ENABLED       1U
+#define APP_RS485_TEST_ENABLED       0U
 #define APP_RS485_TEST_PERIOD_MS     1000U
 #define APP_RS485_TEST_TIMEOUT_MS    50U
 
@@ -61,14 +62,6 @@
 uint16_t touch_x = 0;
 uint16_t touch_y = 0;
 
-/* 模拟传感器数据 */
-static int16_t test_temperature = 256;
-static uint16_t test_humidity = 623;
-
-/* 数据刷新计时 */
-static uint32_t data_update_tick = 0;
-static uint32_t rs485_test_tick = 0;
-
 /*
  * RS485 发送诊断量。保留为 volatile 全局变量，
  * 便于在 Keil Watch 中观察主循环是否调用发送及 HAL 返回结果。
@@ -79,6 +72,22 @@ volatile uint32_t g_rs485_error_count = 0;
 volatile uint32_t g_rs485_timeout_count = 0;
 volatile HAL_StatusTypeDef g_rs485_last_status = HAL_ERROR;
 volatile uint32_t g_rs485_last_uart_error = 0;
+
+/* Modbus 测试变量 */
+volatile uint8_t g_modbus_test_enable = 1;
+
+volatile uint32_t g_modbus_read_count = 0;
+volatile uint32_t g_modbus_ok_count = 0;
+volatile uint32_t g_modbus_error_count = 0;
+
+volatile Modbus_Status g_modbus_last_status = MODBUS_ERROR_PARAM;
+
+/* 传感器原始数据 */
+volatile int16_t g_modbus_temperature = 0;
+volatile uint16_t g_modbus_humidity = 0;
+
+/* 最近一次读取时间 */
+static uint32_t modbus_test_tick = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -144,10 +153,8 @@ int main(void)
 
   /* 初始化温湿度网关主界面 */
   LV_App_Init();
+  
   /* 动态数据更新测试 */
-  LV_App_SetTemperature(256);  // 25.6℃
-  LV_App_SetHumidity(623);     // 62.3%
-
   LV_App_SetWifiStatus(1);     // Wi-Fi 已连接
   LV_App_SetMqttStatus(1);     // MQTT 已连接
   LV_App_SetRS485Status(LV_APP_RS485_WAIT);
@@ -168,42 +175,47 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
-#if APP_RS485_TEST_ENABLED
-    if ((HAL_GetTick() - rs485_test_tick) >= APP_RS485_TEST_PERIOD_MS)
-    {
-        static const uint8_t test_data[] = "RS485 TEST 123\r\n";
-        HAL_StatusTypeDef rs485_status;
+/* 每隔 2 秒读取一次温湿度传感器 */
+if (g_modbus_test_enable &&
+    (HAL_GetTick() - modbus_test_tick >= 2000U))
+{
+    int16_t temperature = 0;
+    uint16_t humidity = 0;
 
-        rs485_test_tick = HAL_GetTick();
-        g_rs485_send_count++;
+    modbus_test_tick = HAL_GetTick();
 
-        LV_App_SetRS485Status(LV_APP_RS485_WAIT);
+    g_modbus_read_count++;
 
-        rs485_status = RS485_Send(test_data,
-                                  sizeof(test_data) - 1U,
-                                  APP_RS485_TEST_TIMEOUT_MS);
+    g_modbus_last_status =
+        Modbus_ReadTemperatureHumidity(
+            0x01,
+            &temperature,
+            &humidity
+        );
 
-        g_rs485_last_status = rs485_status;
-        g_rs485_last_uart_error = huart2.ErrorCode;
+    if (g_modbus_last_status == MODBUS_OK)
+{
+    g_modbus_ok_count++;
 
-        if (rs485_status == HAL_OK)
-        {
-            g_rs485_ok_count++;
-            LV_App_SetRS485Status(LV_APP_RS485_OK);
-        }
-        else
-        {
-            g_rs485_error_count++;
+    /* 保存真实传感器数据 */
+    g_modbus_temperature = temperature;
+    g_modbus_humidity = humidity;
 
-            if (rs485_status == HAL_TIMEOUT)
-            {
-                g_rs485_timeout_count++;
-            }
+    /* 更新 LVGL 界面 */
+    LV_App_SetTemperature(temperature);
+    LV_App_SetHumidity(humidity);
 
-            LV_App_SetRS485Status(LV_APP_RS485_ERR);
-        }
-    }
-#endif
+    /* RS485 通信状态 */
+    LV_App_SetRS485Status(LV_APP_RS485_OK);
+}
+else
+{
+    g_modbus_error_count++;
+
+    /* 标记 RS485 通信异常 */
+    LV_App_SetRS485Status(LV_APP_RS485_ERR);
+}
+}
 
     /* 扫描触摸输入 */
     XPT2046_Scan();
@@ -211,23 +223,23 @@ int main(void)
     /* 处理 LVGL 定时器和输入设备 */
     lv_timer_handler();
 
-    /* 每隔 1 秒刷新一次模拟数据 */
-    if (HAL_GetTick() - data_update_tick >= 1000)
-    {
-        data_update_tick = HAL_GetTick();
+    // /* 每隔 1 秒刷新一次模拟数据 */
+    // if (HAL_GetTick() - data_update_tick >= 1000)
+    // {
+    //     data_update_tick = HAL_GetTick();
 
-        test_temperature += 1;
-        test_humidity += 2;
+    //     test_temperature += 1;
+    //     test_humidity += 2;
 
-        if (test_temperature > 300)
-            test_temperature = 256;
+    //     if (test_temperature > 300)
+    //         test_temperature = 256;
 
-        if (test_humidity > 800)
-            test_humidity = 623;
+    //     if (test_humidity > 800)
+    //         test_humidity = 623;
 
-        LV_App_SetTemperature(test_temperature);
-        LV_App_SetHumidity(test_humidity);
-    }
+    //     LV_App_SetTemperature(test_temperature);
+    //     LV_App_SetHumidity(test_humidity);
+    // }
 
     HAL_Delay(5);
   }
