@@ -152,8 +152,8 @@ int main(void)
   LV_Port_Indev_Init();
 
   /* 初始化温湿度网关主界面 */
-  LV_App_Init();
-  
+  LV_App_Init()；
+
   /* 动态数据更新测试 */
   LV_App_SetWifiStatus(1);     // Wi-Fi 已连接
   LV_App_SetMqttStatus(1);     // MQTT 已连接
