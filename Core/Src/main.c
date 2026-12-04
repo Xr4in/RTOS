@@ -75,7 +75,6 @@ volatile uint32_t g_rs485_last_uart_error = 0;
 
 /* Modbus 测试变量 */
 volatile uint8_t g_modbus_test_enable = 1;
-
 volatile uint32_t g_modbus_read_count = 0;
 volatile uint32_t g_modbus_ok_count = 0;
 volatile uint32_t g_modbus_error_count = 0;
@@ -86,8 +85,6 @@ volatile Modbus_Status g_modbus_last_status = MODBUS_ERROR_PARAM;
 volatile int16_t g_modbus_temperature = 0;
 volatile uint16_t g_modbus_humidity = 0;
 
-/* 最近一次读取时间 */
-static uint32_t modbus_test_tick = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -134,26 +131,15 @@ int main(void)
   MX_SPI3_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-  RS485_Init();
-
-  /* 初始化 LCD */
-  LCD_Init();
-
-  /* 初始化 XPT2046 */
-  XPT2046_Init();
-
-  /* 初始化 LVGL */
-  lv_init();
-
-  /* 初始化 LVGL 显示驱动 */
-  LV_Port_Disp_Init();
-
-  /* 初始化 LVGL 触摸输入 */
-  LV_Port_Indev_Init();
-
-  /* 初始化温湿度网关主界面 */
-  LV_App_Init()；
-
+  RS485_Init();/* 初始化 RS485 通信 */
+  LCD_Init();/* 初始化 LCD */
+  XPT2046_Init();/* 初始化 XPT2046 */
+  
+  lv_init();/* 初始化 LVGL */
+  LV_Port_Disp_Init();/* 初始化 LVGL 显示驱动 */
+  LV_Port_Indev_Init();/* 初始化 LVGL 触摸输入 */
+  LV_App_Init();/* 初始化温湿度网关主界面 */
+  
   /* 动态数据更新测试 */
   LV_App_SetWifiStatus(1);     // Wi-Fi 已连接
   LV_App_SetMqttStatus(1);     // MQTT 已连接
@@ -161,11 +147,14 @@ int main(void)
 
   /* USER CODE END 2 */
 
-  /*
-   * 当前处于外设逐项验证阶段，不启动 FreeRTOS 调度器。
-   * 一旦 osKernelStart() 成功，程序不会返回这里；
-   * 本阶段的 LVGL、触摸、数据刷新和 RS485 测试均依赖下面的裸机主循环。
-   */
+  /* Init scheduler */
+  osKernelInitialize();  /* Call init function for freertos objects (in cmsis_os2.c) */
+  MX_FREERTOS_Init();
+
+  /* Start scheduler */
+  osKernelStart();
+
+  /* We should never get here as control is now taken by the scheduler */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
@@ -175,73 +164,55 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
-/* 每隔 2 秒读取一次温湿度传感器 */
-if (g_modbus_test_enable &&
-    (HAL_GetTick() - modbus_test_tick >= 2000U))
-{
-    int16_t temperature = 0;
-    uint16_t humidity = 0;
-
-    modbus_test_tick = HAL_GetTick();
-
-    g_modbus_read_count++;
-
-    g_modbus_last_status =
-        Modbus_ReadTemperatureHumidity(
-            0x01,
-            &temperature,
-            &humidity
-        );
-
-    if (g_modbus_last_status == MODBUS_OK)
-{
-    g_modbus_ok_count++;
-
-    /* 保存真实传感器数据 */
-    g_modbus_temperature = temperature;
-    g_modbus_humidity = humidity;
-
-    /* 更新 LVGL 界面 */
-    LV_App_SetTemperature(temperature);
-    LV_App_SetHumidity(humidity);
-
-    /* RS485 通信状态 */
-    LV_App_SetRS485Status(LV_APP_RS485_OK);
-}
-else
-{
-    g_modbus_error_count++;
-
-    /* 标记 RS485 通信异常 */
-    LV_App_SetRS485Status(LV_APP_RS485_ERR);
-}
-}
-
-    /* 扫描触摸输入 */
-    XPT2046_Scan();
-
-    /* 处理 LVGL 定时器和输入设备 */
-    lv_timer_handler();
-
-    // /* 每隔 1 秒刷新一次模拟数据 */
-    // if (HAL_GetTick() - data_update_tick >= 1000)
+    // /* 每隔 2 秒读取一次温湿度传感器 */
+    // if (g_modbus_test_enable &&
+    //     (HAL_GetTick() - modbus_test_tick >= 2000U))
     // {
-    //     data_update_tick = HAL_GetTick();
+    //     int16_t temperature = 0;
+    //     uint16_t humidity = 0;
 
-    //     test_temperature += 1;
-    //     test_humidity += 2;
+    //     modbus_test_tick = HAL_GetTick();
 
-    //     if (test_temperature > 300)
-    //         test_temperature = 256;
+    //     g_modbus_read_count++;
 
-    //     if (test_humidity > 800)
-    //         test_humidity = 623;
+    //     g_modbus_last_status =
+    //         Modbus_ReadTemperatureHumidity(
+    //             0x01,
+    //             &temperature,
+    //             &humidity
+    //         );
 
-    //     LV_App_SetTemperature(test_temperature);
-    //     LV_App_SetHumidity(test_humidity);
+    //     if (g_modbus_last_status == MODBUS_OK)
+    //   {
+    //       g_modbus_ok_count++;
+
+    //       /* 保存真实传感器数据 */
+    //       g_modbus_temperature = temperature;
+    //       g_modbus_humidity = humidity;
+
+    //       /* 更新 LVGL 界面 */
+    //       LV_App_SetTemperature(temperature);
+    //       LV_App_SetHumidity(humidity);
+
+    //       /* RS485 通信状态 */
+    //       LV_App_SetRS485Status(LV_APP_RS485_OK);
+    //   }
+    //     else
+    //     {
+    //         g_modbus_error_count++;
+
+    //         /* 标记 RS485 通信异常 */
+    //         LV_App_SetRS485Status(LV_APP_RS485_ERR);
+    //     }
     // }
 
-    HAL_Delay(5);
+    // /* 扫描触摸输入 */
+    // XPT2046_Scan();
+
+    // /* 处理 LVGL 定时器和输入设备 */
+    // lv_timer_handler();
+
+    // HAL_Delay(5);
   }
   /* USER CODE END 3 */
 }
@@ -311,11 +282,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
   if (htim->Instance == TIM7)
   {
     HAL_IncTick();
-    /*
-     * 本工程由 CubeMX 将 HAL 时基配置为 TIM7，SysTick 不承担 1 ms 时基。
-     * LVGL 的定时器和输入轮询依赖该 tick 递增，因此必须与 HAL tick 同步推进。
-     */
+    /* USER CODE BEGIN TIM7_Callback */
     lv_tick_inc(1);
+    /* USER CODE END TIM7_Callback */
   }
   /* USER CODE BEGIN Callback 1 */
 
