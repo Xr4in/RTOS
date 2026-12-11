@@ -89,6 +89,11 @@ char g_at_response_capture[256] = {0};
 volatile uint16_t g_wifi_join_response_len = 0;
 char g_wifi_join_response_capture[256] = {0};
 
+/* TCP 单连接模式设置结果 */
+volatile uint8_t g_tcp_mux_result = 0;
+/* TCP 连接命令结果 */
+volatile uint8_t g_tcp_connect_result = 0;
+
 /* USER CODE END Variables */
 /* Definitions for lvgl_task */
 osThreadId_t lvgl_taskHandle;
@@ -399,7 +404,98 @@ else if (g_at_test_state == 4U)
     }
 }
 
-/* 状态5：测试完成 */
+/* 状态5：设置 ESP8266 为单连接模式 */
+else if (g_at_test_state == 5U)
+{
+    /* 每次开始 TCP 测试前清除旧 TCP 状态 */
+    g_esp8266_tcp_connected = 0U;
+    g_esp8266_tcp_closed = 0U;
+
+    if (ESP8266_AT_Start("AT+CIPMUX=0", 5000U) ==
+        ESP8266_AT_RESULT_WAITING)
+    {
+        g_at_test_state = 6U;
+    }
+    else
+    {
+        g_tcp_mux_result = ESP8266_AT_RESULT_SEND_ERROR;
+        g_at_test_result = ESP8266_AT_RESULT_SEND_ERROR;
+        g_at_test_state = 9U;
+    }
+}
+
+/* 状态6：等待单连接模式设置结果 */
+else if (g_at_test_state == 6U)
+{
+    at_result = ESP8266_AT_GetResult();
+
+    if (at_result != ESP8266_AT_RESULT_WAITING)
+    {
+        g_tcp_mux_result = (uint8_t)at_result;
+
+        if (at_result == ESP8266_AT_RESULT_OK)
+        {
+            g_at_test_state = 7U;
+        }
+        else
+        {
+            g_at_test_result = (uint8_t)at_result;
+            g_at_test_state = 9U;
+        }
+    }
+}
+
+/* 状态7：启动 TCP 连接 */
+else if (g_at_test_state == 7U)
+{
+    if (ESP8266_AT_Start(
+            "AT+CIPSTART=\"TCP\",\"test.mosquitto.org\",1883",
+            20000U) == ESP8266_AT_RESULT_WAITING)
+    {
+        at_test_tick = HAL_GetTick();
+        g_at_test_state = 8U;
+    }
+    else
+    {
+        g_tcp_connect_result = ESP8266_AT_RESULT_SEND_ERROR;
+        g_at_test_result = ESP8266_AT_RESULT_SEND_ERROR;
+        g_at_test_state = 9U;
+    }
+}
+
+/* 状态8：等待 TCP 命令结果和连接事件 */
+else if (g_at_test_state == 8U)
+{
+    at_result = ESP8266_AT_GetResult();
+
+    /* ESP8266 明确返回失败 */
+    if ((at_result == ESP8266_AT_RESULT_ERROR) ||
+        (at_result == ESP8266_AT_RESULT_SEND_ERROR) ||
+        (at_result == ESP8266_AT_RESULT_OVERFLOW) ||
+        (at_result == ESP8266_AT_RESULT_TIMEOUT))
+    {
+        g_tcp_connect_result = (uint8_t)at_result;
+        g_at_test_result = (uint8_t)at_result;
+        g_at_test_state = 9U;
+    }
+    /* 命令收到OK，并且确认TCP CONNECT事件 */
+    else if ((at_result == ESP8266_AT_RESULT_OK) &&
+             (g_esp8266_tcp_connected != 0U))
+    {
+        g_tcp_connect_result = ESP8266_AT_RESULT_OK;
+        g_at_test_result = ESP8266_AT_RESULT_OK;
+        g_at_test_state = 9U;
+    }
+    /* 等待连接事件或命令响应超时 */
+    else if ((HAL_GetTick() - at_test_tick) >= 20000U)
+    {
+        g_tcp_connect_result = ESP8266_AT_RESULT_TIMEOUT;
+        g_at_test_result = ESP8266_AT_RESULT_TIMEOUT;
+        g_at_test_state = 9U;
+    }
+}
+
+/* 状态9：TCP 测试完成 */
 
       /* 扫描触摸 */
       XPT2046_Scan();

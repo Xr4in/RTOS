@@ -25,6 +25,9 @@ extern volatile uint32_t g_esp8266_rx_recover_count;
 /* ESP8266 Wi-Fi 异步事件标志 */
 extern volatile uint8_t g_esp8266_wifi_connected;
 extern volatile uint8_t g_esp8266_wifi_got_ip;
+/* TCP 连接状态 */
+extern volatile uint8_t g_esp8266_tcp_connected;
+extern volatile uint8_t g_esp8266_tcp_closed;
 
 void ESP8266_ProcessRecovery(void);
 
@@ -56,5 +59,9 @@ ESP8266_AT_Result ESP8266_AT_GetResult(void);
 
 /* 获取本次命令收到的原始响应 */
 const char *ESP8266_AT_GetResponse(void);
+
+/* ESP8266 原始串口接收记录 */
+extern volatile uint16_t g_esp8266_rx_log_len;
+extern char g_esp8266_rx_log[512];
 
 #endif

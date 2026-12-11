@@ -38,6 +38,10 @@ volatile uint8_t g_esp8266_wifi_got_ip = 0;
 static char esp8266_event_buffer[32] = {0};
 static uint8_t esp8266_event_buffer_len = 0;
 
+/* TCP 异步事件状态 */
+volatile uint8_t g_esp8266_tcp_connected = 0;
+volatile uint8_t g_esp8266_tcp_closed = 0;
+
 /* ================= AT 命令管理内部变量 ================= */
 
 #define ESP8266_AT_RESPONSE_SIZE    256U
@@ -52,6 +56,11 @@ static uint32_t esp8266_at_timeout_ms = 0;
 static char esp8266_at_response[ESP8266_AT_RESPONSE_SIZE];
 static uint16_t esp8266_at_response_len = 0;
 
+/* ESP8266 原始串口接收记录，仅用于调试 */
+#define ESP8266_RX_LOG_SIZE 512U
+
+volatile uint16_t g_esp8266_rx_log_len = 0U;
+char g_esp8266_rx_log[ESP8266_RX_LOG_SIZE] = {0};
 /*
  * 将 DMA 缓冲区中新收到的数据搬运到软件环形缓冲区。
  * 由 HAL_UARTEx_RxEventCallback 在中断上下文中调用。
@@ -167,6 +176,12 @@ ESP8266_AT_Result ESP8266_AT_Start(
 
     esp8266_at_response_len = 0U;
 
+    /* 清空原始串口记录，记录本条命令之后收到的数据 */
+    memset(g_esp8266_rx_log, 0,
+        sizeof(g_esp8266_rx_log));
+
+    g_esp8266_rx_log_len = 0U;
+
     /* 清空 Wi-Fi 事件状态 */
     memset(esp8266_event_buffer, 0,
         sizeof(esp8266_event_buffer));
@@ -207,43 +222,98 @@ void ESP8266_AT_Process(void)
 
     for (i = 0U; i < rx_len; i++)
     {
-        /* ================= 识别 Wi-Fi 异步事件 ================= */
 
-        if (esp8266_event_buffer_len <
-            (sizeof(esp8266_event_buffer) - 1U))
-        {
-            esp8266_event_buffer[
-                esp8266_event_buffer_len++
-            ] = (char)rx_data[i];
-        }
-        else
-        {
-            memmove(
-                esp8266_event_buffer,
-                &esp8266_event_buffer[1],
-                sizeof(esp8266_event_buffer) - 2U
-            );
+            /* ================= 保存原始串口接收数据 ================= */
 
-            esp8266_event_buffer[
-                sizeof(esp8266_event_buffer) - 2U
-            ] = (char)rx_data[i];
-        }
+    if (g_esp8266_rx_log_len <
+        (ESP8266_RX_LOG_SIZE - 1U))
+    {
+        g_esp8266_rx_log[
+            g_esp8266_rx_log_len++
+        ] = (char)rx_data[i];
 
-        esp8266_event_buffer[
-            esp8266_event_buffer_len
+        /* 始终保证字符串以 '\0' 结束 */
+        g_esp8266_rx_log[
+            g_esp8266_rx_log_len
         ] = '\0';
+    }
+        
+        /* ================= 按完整行识别异步事件 ================= */
 
-        if (strstr(esp8266_event_buffer,
-                   "WIFI CONNECTED") != NULL)
-        {
-            g_esp8266_wifi_connected = 1U;
-        }
+/* 将收到的字符放入事件行缓存 */
+if (esp8266_event_buffer_len <
+    (sizeof(esp8266_event_buffer) - 1U))
+{
+    esp8266_event_buffer[
+        esp8266_event_buffer_len++
+    ] = (char)rx_data[i];
+}
+else
+{
+    /* 一行过长，丢弃异常缓存，避免误识别 */
+    esp8266_event_buffer_len = 0U;
+    memset(esp8266_event_buffer, 0,
+           sizeof(esp8266_event_buffer));
+}
 
-        if (strstr(esp8266_event_buffer,
-                   "WIFI GOT IP") != NULL)
-        {
-            g_esp8266_wifi_got_ip = 1U;
-        }
+/* 收到换行符，说明一行数据已经接收完整 */
+if (rx_data[i] == '\n')
+{
+    esp8266_event_buffer[
+        esp8266_event_buffer_len
+    ] = '\0';
+
+    /* Wi-Fi 已连接 */
+    if (strstr(esp8266_event_buffer,
+               "WIFI CONNECTED") != NULL)
+    {
+        g_esp8266_wifi_connected = 1U;
+    }
+
+    /* Wi-Fi 已获取 IP */
+    if (strstr(esp8266_event_buffer,
+               "WIFI GOT IP") != NULL)
+    {
+        g_esp8266_wifi_got_ip = 1U;
+    }
+
+    /* TCP 连接成功 */
+    if ((strcmp(esp8266_event_buffer, "CONNECT\r\n") == 0) ||
+        (strcmp(esp8266_event_buffer, "CONNECT\n") == 0) ||
+        (strstr(esp8266_event_buffer, ",CONNECT") != NULL) ||
+        (strstr(esp8266_event_buffer, "ALREADY CONNECTED") != NULL))
+    {
+        g_esp8266_tcp_connected = 1U;
+        g_esp8266_tcp_closed = 0U;
+    }
+
+    /* TCP 连接关闭 */
+    if (strstr(esp8266_event_buffer, "CLOSED") != NULL)
+    {
+        g_esp8266_tcp_connected = 0U;
+        g_esp8266_tcp_closed = 1U;
+    }
+
+    /* Wi-Fi 断开 */
+    if (strstr(esp8266_event_buffer,
+               "WIFI DISCONNECT") != NULL)
+    {
+        g_esp8266_wifi_connected = 0U;
+        g_esp8266_wifi_got_ip = 0U;
+
+        g_esp8266_tcp_connected = 0U;
+        g_esp8266_tcp_closed = 1U;
+    }
+
+    /*
+     * 关键：完整识别一行后立即清空缓存。
+     * 下一行事件不会受到上一行残留数据影响。
+     */
+    memset(esp8266_event_buffer, 0,
+           sizeof(esp8266_event_buffer));
+
+    esp8266_event_buffer_len = 0U;
+}
 
         /* ================= 保存 AT 命令响应 ================= */
 
@@ -281,7 +351,8 @@ void ESP8266_AT_Process(void)
     }
 
     /* 判断 ESP8266 是否返回 ERROR */
-    if (strstr(esp8266_at_response, "ERROR") != NULL)
+    if ((strstr(esp8266_at_response, "ERROR") != NULL) ||
+    (strstr(esp8266_at_response, "CONNECT FAIL") != NULL))
     {
         esp8266_at_result = ESP8266_AT_RESULT_ERROR;
         return;
