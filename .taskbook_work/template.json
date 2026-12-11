@@ -1,0 +1,1760 @@
+{
+  "path": "D:\\stm32cubemx\\DOCUMENT\\RTOS_F4\\.taskbook_work\\template.docx",
+  "sha256": "83A30FCCB8C6D1056E608590B18796454324DD5DF9EA61E017555F25140AB6ED",
+  "sections": [
+    {
+      "start_type": "NEW_PAGE (2)",
+      "orientation": "PORTRAIT (0)",
+      "page_width_in": 8.268055555555556,
+      "page_height_in": 11.693055555555556,
+      "margins_in": {
+        "left": 1.25,
+        "right": 1.25,
+        "top": 1.0,
+        "bottom": 1.0,
+        "header": 0.5909722222222222,
+        "footer": 0.6888888888888889
+      }
+    },
+    {
+      "start_type": "NEW_PAGE (2)",
+      "orientation": "PORTRAIT (0)",
+      "page_width_in": 8.268055555555556,
+      "page_height_in": 11.693055555555556,
+      "margins_in": {
+        "left": 1.25,
+        "right": 1.25,
+        "top": 1.0,
+        "bottom": 1.0,
+        "header": 0.5909722222222222,
+        "footer": 0.6888888888888889
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "paragraph",
+      "block_index": 0,
+      "style": "Normal",
+      "text": "",
+      "runs": [],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 1,
+      "style": "Normal",
+      "text": "",
+      "runs": [
+        {
+          "text": "",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 55.0
+        }
+      ],
+      "alignment": "CENTER (1)"
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 2,
+      "style": "Normal",
+      "text": "",
+      "runs": [],
+      "alignment": "CENTER (1)"
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 3,
+      "style": "Normal",
+      "text": "《劳动教育》课程报告",
+      "runs": [
+        {
+          "text": "《",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 22.0
+        },
+        {
+          "text": "劳动教育",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 22.0
+        },
+        {
+          "text": "》",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 22.0
+        },
+        {
+          "text": "课程报告",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 22.0
+        }
+      ],
+      "alignment": "CENTER (1)"
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 4,
+      "style": "Normal",
+      "text": "",
+      "runs": [],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 5,
+      "style": "Normal",
+      "text": " ",
+      "runs": [
+        {
+          "text": " ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": "Times New Roman",
+          "font_size_pt": 22.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 6,
+      "style": "Normal",
+      "text": "",
+      "runs": [],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 7,
+      "style": "Normal",
+      "text": "授课老师          王嘉茉           ",
+      "runs": [
+        {
+          "text": "授课",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "老师 ",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "  ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "     ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "  王嘉茉           ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 8,
+      "style": "Normal",
+      "text": "学    院       信息工程学院        ",
+      "runs": [
+        {
+          "text": "学",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": " ",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "   院 ",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": " ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "     信息工程学院        ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 9,
+      "style": "Normal",
+      "text": "专业班级     电子信息工程（4）班   ",
+      "runs": [
+        {
+          "text": "专业班级 ",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": " ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "   电子信息工程（4）班   ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 10,
+      "style": "Normal",
+      "text": "学    号        3123002554         ",
+      "runs": [
+        {
+          "text": "学    号 ",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": " ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "      3123002554         ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 11,
+      "style": "Normal",
+      "text": "学生姓名          傅晓宇           ",
+      "runs": [
+        {
+          "text": "学生姓名 ",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": " ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "        傅晓宇      ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "     ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 12,
+      "style": "Normal",
+      "text": "联系电话        15017283582        ",
+      "runs": [
+        {
+          "text": "联系电话 ",
+          "bold": true,
+          "italic": null,
+          "underline": false,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "       15017283582        ",
+          "bold": true,
+          "italic": null,
+          "underline": true,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 13,
+      "style": "Normal",
+      "text": "",
+      "runs": [],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 14,
+      "style": "Normal",
+      "text": "",
+      "runs": [],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 15,
+      "style": "Normal",
+      "text": "2026年5月",
+      "runs": [
+        {
+          "text": "202",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "6",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "年",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "5",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        },
+        {
+          "text": "月",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 16.0
+        }
+      ],
+      "alignment": "CENTER (1)"
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 16,
+      "style": "Normal",
+      "text": "一、课程学习收获",
+      "runs": [
+        {
+          "text": "一、课程学习收获",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 15.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 17,
+      "style": "Normal",
+      "text": "本学期，我认真学习了学校开设的劳动教育课程。通过理论学习与劳动实践相结合的方式，我对劳动有了更加深刻的认识，也进一步理解了劳动创造价值、劳动成就人生的重要意义。",
+      "runs": [
+        {
+          "text": "本学期，我认真学习了学校开设的劳动教育课程。通过理论学习与劳动实践相结合的方式，我对劳动有了更加深刻的认识，也进一步理解了劳动创造价值、劳动成就人生的重要意义。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 18,
+      "style": "Normal",
+      "text": "在课程学习过程中，我系统学习了劳动教育的基本内容，了解了劳动对于个人成长、社会发展和国家建设的重要作用。劳动不仅是人类生存和发展的基础，也是实现人生价值的重要途径。通过学习劳动模范、先进工作者的事迹，我深刻感受到劳动精神所蕴含的勤奋、敬业、创新和奉献品质。",
+      "runs": [
+        {
+          "text": "在课程学习过程中，我系统学习了劳动教育的基本内容，了解了劳动对于个人成长、社会发展和国家建设的重要作用。劳动不仅是人类生存和发展的基础，也是实现人生价值的重要途径。通过学习劳动模范、先进工作者的事迹，我深刻感受到劳动精神所蕴含的勤奋、敬业、创新和奉献品质。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 19,
+      "style": "Normal",
+      "text": "在劳动观念方面，我逐渐树立了“劳动最光荣、劳动最崇高、劳动最伟大、劳动最美丽”的理念。过去，我对劳动的理解更多停留在体力劳动层面，而通过课程学习，我认识到无论是体力劳动还是脑力劳动，都是社会发展不可缺少的重要组成部分，都值得尊重；在劳动能力方面，通过参与各类劳动实践活动，我提高了自己的动手能力和解决实际问题的能力。劳动过程中需要合理规划时间、掌握正确的方法、协调各项任务，这些能力的提升不仅有助于劳动实践，也对今后的学习和生活具有积极作用；在劳动精神方面，我深刻体会到了吃苦耐劳、认真负责的重要性。劳动过程中往往会遇到各种困难和挑战，只有保持积极的态度，坚持不懈地努力，才能顺利完成任务并取得成果；在劳动习惯和品质方面，我逐渐养成了主动参与劳动、珍惜劳动成果、保持环境整洁的良好习惯。同时也增强了责任意识和团队合作意识，懂得了只有每个人都认真履行自己的职责，集体工作才能顺利开展。",
+      "runs": [
+        {
+          "text": "在劳动观念方面，我逐渐树立了“劳动最光荣、劳动最崇高、劳动最伟大、劳动最美丽”的理念。过去，我对劳动的理解更多停留在体力劳动层面，而通过课程学习，我认识到无论是体力劳动还是脑力劳动，都是社会发展不可缺少的重要组成部分，都值得尊重",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "；",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "在劳动能力方面，通过参与各类劳动实践活动，我提高了自己的动手能力和解决实际问题的能力。劳动过程中需要合理规划时间、掌握正确的方法、协调各项任务，这些能力的提升不仅有助于劳动实践，也对今后的学习和生活具有积极作用",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "；",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "在劳动精神方面，我深刻体会到了吃苦耐劳、认真负责的重要性。劳动过程中往往会遇到各种困难和挑战，只有保持积极的态度，坚持不懈地努力，才能顺利完成任务并取得成果",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "；",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "在劳动习惯和品质方面，我逐渐养成了主动参与劳动、珍惜劳动成果、保持环境整洁的良好习惯。同时也增强了责任意识和团队合作意识，懂得了只有每个人都认真履行自己的职责，集体工作才能顺利开展。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 20,
+      "style": "Normal",
+      "text": "二、劳动实践经历",
+      "runs": [
+        {
+          "text": "二、劳动实践经历",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 15.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 21,
+      "style": "Normal",
+      "text": "（一）宿舍卫生整理劳动",
+      "runs": [
+        {
+          "text": "（一）宿舍卫生整理劳动",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 14.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 22,
+      "style": "Normal",
+      "text": "在日常生活中，我积极参与宿舍卫生整理工作。每周定期对宿舍进行全面清扫，包括拖地、擦拭桌面、整理床铺、清理垃圾等。",
+      "runs": [
+        {
+          "text": "在日常生活中，我积极参与宿舍卫生整理工作。每周定期对宿舍进行全面清扫，包括拖地、擦拭桌面、整理床铺、清理垃圾等。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 23,
+      "style": "Normal",
+      "text": "劳动过程中，我和舍友进行了明确分工，有人负责地面清洁，有人负责整理公共区域，有人负责垃圾分类和处理。通过共同努力，宿舍环境得到了明显改善，生活空间更加整洁舒适。通过这一劳动实践，我认识到良好的生活环境需要每个人共同维护。虽然清洁工作看似简单，但如果缺乏责任心和坚持精神，就难以长期保持整洁的环境。因此，劳动不仅能够创造良好的生活条件，也能够培养良好的生活习惯。",
+      "runs": [
+        {
+          "text": "劳动过程中，我和舍友进行了明确分工，有人负责地面清洁，有人负责整理公共区域，有人负责垃圾分类和处理。通过共同努力，宿舍环境得到了明显改善，生活空间更加整洁舒适。通过这一劳动实践，我认识到良好的生活环境需要每个人共同维护。虽然清洁工作看似简单，但如果缺乏责任心和坚持精神，就难以长期保持整洁的环境。因此，劳动不仅能够创造良好的生活条件，也能够培养良好的生活习惯。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 24,
+      "style": "Normal",
+      "text": "（二）校园环境维护劳动",
+      "runs": [
+        {
+          "text": "（二）校园环境维护劳动",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 14.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 25,
+      "style": "Normal",
+      "text": "根据学校劳动教育课程安排，我参加了校园环境卫生维护活动。活动期间，我们负责清理教学楼周边区域以及校园道路两侧的垃圾和落叶。",
+      "runs": [
+        {
+          "text": "根据学校劳动教育课程安排，我参加了校园环境卫生维护活动。活动期间，我们负责清理教学楼周边区域以及校园道路两侧的垃圾和落叶。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 26,
+      "style": "Normal",
+      "text": "在劳动过程中，我认真完成了垃圾捡拾、落叶清扫和绿化区域整理等工作。虽然天气较为炎热，但大家依然坚持完成既定任务。经过几个小时的劳动，校园环境变得更加整洁美观。通过参与校园环境维护，我深刻体会到校园整洁环境来之不易。平时看到干净整洁的校园，往往认为理所当然，而真正参与劳动后才明白，每一处整洁环境背后都凝聚着劳动者的辛勤付出。因此，我们更应该尊重劳动成果，自觉维护公共环境卫生。",
+      "runs": [
+        {
+          "text": "在劳动过程中，我认真完成了垃圾捡拾、落叶清扫和绿化区域整理等工作。虽然天气较为炎热，但大家依然坚持完成既定任务。经过几个小时的劳动，校园环境变得更加整洁美观。通过参与校园环境维护，我深刻体会到校园整洁环境来之不易。平时看到干净整洁的校园，往往认为理所当然，而真正参与劳动后才明白，每一处整洁环境背后都凝聚着劳动者的辛勤付出。因此，我们更应该尊重劳动成果，自觉维护公共环境卫生。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 27,
+      "style": "Normal",
+      "text": "（三）志愿服务劳动",
+      "runs": [
+        {
+          "text": "（三）志愿服务劳动",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 14.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 28,
+      "style": "Normal",
+      "text": "本学期，我还积极参与了广州市档案馆组织的志愿活动。在活动中，我主要负责检查档案是否缺漏、信息登记以及协助工作人员完成相关工作。",
+      "runs": [
+        {
+          "text": "本学期，我还积极参与了",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "广州市档案馆",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "组织的志愿活动。在活动中，我主要负责",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "检查档案是否缺漏",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "、信息登记以及协助工作人员完成相关工作。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 29,
+      "style": "Normal",
+      "text": "志愿服务期间，需要长时间检查档案完整情况并及时记录、反映档案存在的问题。虽然工作内容较为繁琐，但看到活动能够顺利进行，自己也感到十分充实和满足。通过志愿劳动，我进一步提高了沟通协调能力和服务意识。劳动不仅体现在生产和生活领域，也体现在服务社会、帮助他人的过程中。志愿服务让我感受到奉献的快乐，也增强了社会责任感。",
+      "runs": [
+        {
+          "text": "志愿服务期间，需要长时间",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "检查档案完整情况",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "并",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "及时记录、反映档案存在的问题",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "。虽然工作内容较为繁琐，但看到活动能够顺利进行，自己也感到十分充实和满足。通过志愿劳动，我进一步提高了沟通协调能力和服务意识。劳动不仅体现在生产和生活领域，也体现在服务社会、帮助他人的过程中。志愿服务让我感受到奉献的快乐，也增强了社会责任感。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 30,
+      "style": "Normal",
+      "text": "三、劳动实践的认识与感悟",
+      "runs": [
+        {
+          "text": "三、劳动实践的认识与感悟",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 15.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 31,
+      "style": "Normal",
+      "text": "通过本学期劳动教育课程的学习和实践，我对劳动的价值和意义有了更加全面的认识。",
+      "runs": [
+        {
+          "text": "通过本学期劳动教育课程的学习和实践，我对劳动的价值和意义有了更加全面的认识。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 32,
+      "style": "Normal",
+      "text": "首先，劳动创造价值。无论是社会财富的创造，还是个人能力的提升，都离不开劳动。人类社会的发展进步本质上是劳动不断创造价值的过程。正是无数劳动者的辛勤付出，才有了今天丰富的物质生活和先进的社会文明。其次，劳动锻炼能力。课堂学习能够帮助我们掌握理论知识，而劳动实践则能够培养动手能力和实践能力。在劳动过程中，我们需要面对实际问题并寻找解决办法，这种经历有助于提高综合素质和创新能力。再次，劳动磨炼意志。劳动往往伴随着辛苦和挑战，需要付出体力和时间。通过劳动，我学会了坚持和责任，懂得了只有脚踏实地、认真努力，才能取得真正的收获。此外，劳动培养团队精神。许多劳动任务需要集体合作完成。在劳动过程中，每个人都承担着不同职责，只有相互配合、共同努力，才能提高工作效率，实现共同目标。这种团队协作能力对于今后的学习和工作具有重要意义。",
+      "runs": [
+        {
+          "text": "首先，劳动创造价值。无论是社会财富的创造，还是个人能力的提升，都离不开劳动。人类社会的发展进步本质上是劳动不断创造价值的过程。正是无数劳动者的辛勤付出，才有了今天丰富的物质生活和先进的社会文明。其次，劳动锻炼能力。课堂学习能够帮助我们掌握理论知识，而劳动实践则能够培养动手能力和实践能力。在劳动过程中，我们需要面对实际问题并寻找解决办法，这种经历有助于提高综合素质和创新能力。再次，劳动磨炼意志。劳动往往伴随着辛苦和挑战，需要付出体力和时间。通过劳动，我学会了坚持和责任，懂得了只有脚踏实地、认真努力，才能取得真正的收获。此外，劳动培养团队精神。许多劳动任务需要集体合作完成。在劳动过程中，每个人都承担着不同职责，只有相互配合、共同努力，才能提高工作效率，实现共同目标。这种团队协作能力对于今后的学习和工作具有重要意义。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 33,
+      "style": "Normal",
+      "text": "劳动教育还让我更加尊重劳动者。无论是教师、工人、农民、环卫工人还是各行各业的从业人员，他们都在自己的岗位上创造价值、服务社会。劳动没有高低贵贱之分，每一份劳动都值得尊重。作为新时代大学生，我们不仅要掌握专业知识，更要树立正确劳动观，培养劳动精神，努力成为德智体美劳全面发展的社会主义建设者和接班人。",
+      "runs": [
+        {
+          "text": "劳动教育还让我更加尊重劳动者。无论是教师、工人、农民、环卫工人还是各行各业的从业人员，他们都在自己的岗位上创造价值、服务社会。劳动没有高低贵贱之分，每一份劳动都值得尊重。作为新时代大学生，我们不仅要掌握专业知识，更要树立正确劳动观，培养劳动精神，努力成为德智体美劳全面发展的社会主义建设者和接班人。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 34,
+      "style": "Normal",
+      "text": "四、存在问题与改进方向",
+      "runs": [
+        {
+          "text": "四、存在问题与改进方向",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 15.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 35,
+      "style": "Normal",
+      "text": "通过劳动实践，我也发现了自身存在的一些不足。首先，劳动主动性还有待提高。有时需要在老师或同学提醒后才参与劳动，缺乏主动发现问题、解决问题的意识。今后我要进一步增强责任感，自觉承担劳动任务。其次，劳动技能还不够熟练。在部分劳动实践中，由于缺乏经验，工作效率不高，对劳动工具和方法掌握不够熟练。今后要主动学习劳动技能，提高实践能力。再次，坚持性需要加强。部分劳动任务需要长期坚持，而自己有时容易产生懈怠心理。未来要培养持之以恒的精神，把良好的劳动习惯长期坚持下去。",
+      "runs": [
+        {
+          "text": "通过劳动实践，我也发现了自身存在的一些不足。首先，劳动主动性还有待提高。有时需要在老师或同学提醒后才参与劳动，缺乏主动发现问题、解决问题的意识。今后我要进一步增强责任感，自觉承担劳动任务。其次，劳动技能还不够熟练。在部分劳动实践中，由于缺乏经验，工作效率不高，对劳动工具和方法掌握不够熟练。今后要主动学习劳动技能，提高实践能力。再次，坚持性需要加强。部分劳动任务需要长期坚持，而自己有时容易产生懈怠心理。未来要培养持之以恒的精神，把良好的劳动习惯长期坚持下去。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 36,
+      "style": "Normal",
+      "text": "针对以上不足，我将从以下几个方面进行改进：树立更加积极主动的劳动意识，自觉参与各类劳动实践活动；学习更多劳动知识和技能，提高劳动效率和质量；坚持参与日常劳动，养成良好的劳动习惯；发扬吃苦耐劳精神，在劳动中不断锻炼自己；将劳动精神融入学习和生活，做到知行合一。",
+      "runs": [
+        {
+          "text": "针对以上不足，我将从以下几个方面进行改进：树立更加积极主动的劳动意识，自觉参与各类劳动实践活动；学习更多劳动知识和技能，提高劳动效率和质量；坚持参与日常劳动，养成良好的劳动习惯；发扬吃苦耐劳精神，在劳动中不断锻炼自己；将劳动精神融入学习和生活，做到知行合一。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 37,
+      "style": "Normal",
+      "text": "五、总结",
+      "runs": [
+        {
+          "text": "五、总结",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 15.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 38,
+      "style": "Normal",
+      "text": "劳动教育课程不仅让我掌握了劳动知识和技能，更让我树立了正确的劳动观念，培养了劳动精神和责任意识。通过理论学习与劳动实践相结合，我深刻认识到劳动的重要价值，也更加懂得珍惜劳动成果、尊重劳动人民。",
+      "runs": [
+        {
+          "text": "劳动教育课程不仅让我掌握了劳动知识和技能，更让我树立了正确的劳动观念，培养了劳动精神和责任意识。通过理论学习与劳动实践相结合，我深刻认识到劳动的重要价值，也更加懂得珍惜劳动成果、尊重劳动人民。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 39,
+      "style": "Normal",
+      "text": "今后，我将继续积极参加劳动实践活动，把劳动作为提升自身能力的重要途径，不断培养勤奋务实、勇于担当、甘于奉献的优秀品质，努力成长为一名有理想、有本领、有担当的新时代大学生，为社会发展贡献自己的力量。",
+      "runs": [
+        {
+          "text": "今后，我将继续积极参加劳动实践活动，把劳动作为提升自身能力的重要途径，不断培养勤奋务实、勇于担当、甘于奉献的优秀品质，努力成长为一名有理想、有本领、有担当的新时代大学生，为社会发展贡献自己的力量。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 40,
+      "style": "Normal",
+      "text": "学时兑换（证书等证明材料请按序号顺序附后）",
+      "runs": [
+        {
+          "text": "学时兑换（证书等证明材料请按序号顺序附后）",
+          "bold": false,
+          "italic": false,
+          "underline": null,
+          "font_name": "黑体",
+          "font_size_pt": 15.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "table",
+      "block_index": 41,
+      "table_index": 0,
+      "rows": [
+        {
+          "row_index": 0,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "总申请兑换学时",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "总申请兑换学时",
+                  "runs": [
+                    {
+                      "text": "总申请兑换学时",
+                      "bold": false,
+                      "italic": false,
+                      "font_name": "黑体",
+                      "font_size_pt": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "总申请兑换学时",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "总申请兑换学时",
+                  "runs": [
+                    {
+                      "text": "总申请兑换学时",
+                      "bold": false,
+                      "italic": false,
+                      "font_name": "黑体",
+                      "font_size_pt": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "0",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "0",
+                  "runs": [
+                    {
+                      "text": "0",
+                      "bold": false,
+                      "italic": false,
+                      "font_name": "黑体",
+                      "font_size_pt": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "0",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "0",
+                  "runs": [
+                    {
+                      "text": "0",
+                      "bold": false,
+                      "italic": false,
+                      "font_name": "黑体",
+                      "font_size_pt": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 4,
+              "text": "0",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "0",
+                  "runs": [
+                    {
+                      "text": "0",
+                      "bold": false,
+                      "italic": false,
+                      "font_name": "黑体",
+                      "font_size_pt": 15.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 1,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "序号",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "序号",
+                  "runs": [
+                    {
+                      "text": "序号",
+                      "bold": false,
+                      "italic": false,
+                      "font_name": "黑体",
+                      "font_size_pt": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "获奖项目时间、名称、等次",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "获奖项目时间、名称、等次",
+                  "runs": [
+                    {
+                      "text": "获奖项目时间、名称、等次",
+                      "bold": false,
+                      "italic": false,
+                      "font_name": "黑体",
+                      "font_size_pt": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "获奖项目时间、名称、等次",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "获奖项目时间、名称、等次",
+                  "runs": [
+                    {
+                      "text": "获奖项目时间、名称、等次",
+                      "bold": false,
+                      "italic": false,
+                      "font_name": "黑体",
+                      "font_size_pt": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "国家级/省级",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "国家级/省级",
+                  "runs": [
+                    {
+                      "text": "国家级/省级",
+                      "bold": false,
+                      "italic": false,
+                      "font_name": "黑体",
+                      "font_size_pt": 15.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 4,
+              "text": "学时",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "学时",
+                  "runs": [
+                    {
+                      "text": "学时",
+                      "bold": false,
+                      "italic": false,
+                      "font_name": "黑体",
+                      "font_size_pt": 15.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 2,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "无",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "无",
+                  "runs": [
+                    {
+                      "text": "无",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": 12.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "无",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "无",
+                  "runs": [
+                    {
+                      "text": "无",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": 12.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "无",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "无",
+                  "runs": [
+                    {
+                      "text": "无",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": 12.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "无",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "无",
+                  "runs": [
+                    {
+                      "text": "无",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": 12.0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 4,
+              "text": "无",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "无",
+                  "runs": [
+                    {
+                      "text": "无",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": 12.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 3,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 4,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 4,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 4,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 5,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 4,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 6,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 4,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 7,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 4,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 8,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 4,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 9,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 4,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 42,
+      "style": "Normal",
+      "text": "",
+      "runs": [],
+      "alignment": null
+    }
+  ]
+}

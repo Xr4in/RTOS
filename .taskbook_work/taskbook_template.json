@@ -1,0 +1,2874 @@
+{
+  "path": "D:\\stm32cubemx\\DOCUMENT\\RTOS_F4\\.taskbook_work\\taskbook_template.docx",
+  "sha256": "F96F028A51C26EF23FE3D317FBA66E88BAEE2A6935EA5F1DA60C6826F8749F41",
+  "sections": [
+    {
+      "start_type": "NEW_PAGE (2)",
+      "orientation": "PORTRAIT (0)",
+      "page_width_in": 8.268055555555556,
+      "page_height_in": 11.693055555555556,
+      "margins_in": {
+        "left": 1.25,
+        "right": 1.25,
+        "top": 1.0,
+        "bottom": 1.0,
+        "header": 0.5909722222222222,
+        "footer": 0.6888888888888889
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "paragraph",
+      "block_index": 0,
+      "style": "Normal",
+      "text": "广东工业大学本科生毕业设计（论文）任务书",
+      "runs": [
+        {
+          "text": "广东工业大学本科生毕业设计（论文）任务书",
+          "bold": true,
+          "italic": null,
+          "underline": null,
+          "font_name": "宋体",
+          "font_size_pt": 16.0
+        }
+      ],
+      "alignment": "CENTER (1)"
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 1,
+      "style": "Normal",
+      "text": "",
+      "runs": [],
+      "alignment": null
+    },
+    {
+      "kind": "table",
+      "block_index": 2,
+      "table_index": 0,
+      "rows": [
+        {
+          "row_index": 0,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "题目名称",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "题目名称",
+                  "runs": [
+                    {
+                      "text": "题目名称",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "基于LiteOS-M与华为云的智能家居多源感知安防系统设计",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "基于LiteOS-M与华为云的智能家居多源感知安防系统设计",
+                  "runs": [
+                    {
+                      "text": "基于",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": "黑体",
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "LiteOS-M",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": "黑体",
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "与华为云的智能家居多源感知安防系统设计",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": "黑体",
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 1,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "学生学院",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "学生学院",
+                  "runs": [
+                    {
+                      "text": "学生学院",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "信息工程学院",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "信息工程学院",
+                  "runs": [
+                    {
+                      "text": "信息工程学院",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 2,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "专业班级",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "专业班级",
+                  "runs": [
+                    {
+                      "text": "专业班级",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "电子信息工程23（4）",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "电子信息工程23（4）",
+                  "runs": [
+                    {
+                      "text": "电子信息工程",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "2",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "3",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "（",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "4",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "）",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 3,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "姓    名",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "姓    名",
+                  "runs": [
+                    {
+                      "text": "姓",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "    ",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "名",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "傅晓宇",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "傅晓宇",
+                  "runs": [
+                    {
+                      "text": "傅晓宇",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 4,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "学    号",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "学    号",
+                  "runs": [
+                    {
+                      "text": "学",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "    ",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "号",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "3123002554",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "3123002554",
+                  "runs": [
+                    {
+                      "text": "3",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "123002554",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 3,
+      "style": "Normal",
+      "text": "一、毕业设计（论文）的内容与要求",
+      "runs": [
+        {
+          "text": "一、毕业设计（论文）的内容与要求",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 14.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 4,
+      "style": "Normal",
+      "text": "随着科技的不断进步，智能家居系统已成为提升居住安全与舒适度的重要手段。在众多智能家居系统中，安防报警系统因其直接关联居民的人身和财产安全而显得尤为关键。当前，智能家居安防报警系统正面临着从传统向智能化、网络化的转型，这不仅要求系统具备高度的自动化和智能化水平，还需能够实现远程监控和管理，以适应现代社会快节奏的生活方式。本设计根据要求设计了一款以 LiteOS和华为云IOTDA为基础的智能家居安防报警物联网系统。设计以 Hi3861 芯片为核心，配备红外接近传感器用于采集信息，通过 MQTT 通信协议将报警信息直接发送给用户，使用户能够及时作出相应的措施减少甚至防止受到损失。同时用户可以通过微信小程序远程控制该系统是否开启自动报警，主动控制声光报警模块的工作状态。设计涵盖了嵌入式系统开发、红外传感技术、华为云IOTDA、MQTT协议以及LiteOS和OpenHarmony操作系统的应用，为智能家居与居家安防领域提供了有效的解决方案。",
+      "runs": [
+        {
+          "text": "随着科技的不断进步，智能家居系统已成为提升居住安全与舒适度的重要手段。在众多智能家居系统中，安防报警系统因其直接关联居民的人身和财产安全而显得尤为关键。当前，智能家居安防报警系统正面临着从传统向智能化、网络化的转型，这不仅要求系统具备高度的自动化和智能化水平，还需能够实现远程监控和管理，以适应现代社会快节奏的生活方式。本设计根据要求设计了一款以",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": " LiteOS",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "和华为云",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "IOTDA",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "为基础的智能家居安防报警物联网系统。设计以",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": " Hi3861 ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "芯片为核心，配备红外接近传感器用于采集信息，通过",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": " MQTT ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "通信协议将报警信息直接发送给用户，使用户能够及时作出相应的措施减少甚至防止受到损失。同时用户可以通过微信小程序远程控制该系统是否开启自动报警，主动控制声光报警模块的工作状态。设计涵盖了嵌入式系统开发、红外传感技术、华为云",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "IOTDA",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "、",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "MQTT",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "协议以及",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "Lit",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "eOS",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "和",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "OpenHarmony",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "操作系统的应用，为",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "智能家居与居家",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "安防领域提供了有效的解决方案。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 5,
+      "style": "Normal",
+      "text": "二、毕业设计（论文）应完成的工作",
+      "runs": [
+        {
+          "text": "二、毕业设计（论文）应完成的工作",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 14.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 6,
+      "style": "Normal",
+      "text": "1.充分利用网络和图书馆的各种资源，查阅相关资料，深刻理解智能家居的概念与其存在的痛点，并进行综述。\t\t",
+      "runs": [
+        {
+          "text": "1.",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "充分利用",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "网络和",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "图书馆的各种资源，查阅相关资料，深刻理解",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "智能家居",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "的概念与其",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "存在的痛点",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "，并进行综述。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "\t",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "\t",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 7,
+      "style": "Normal",
+      "text": "    2.了解并掌握LiteOS和OpenHarmony操作系统原理，熟悉MQTT协议的运用，学习使用C/C++语言在Linux环境下进行软件程序设计。",
+      "runs": [
+        {
+          "text": "    2.",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "了解并掌握",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "LiteOS",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "和",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "OpenHarmony",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "操作系统原理，熟悉",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "MQTT",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "协议的运用，学习使用",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "C/C++",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "语言在",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "Linux",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "环境下进行软件程序设计。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 8,
+      "style": "Normal",
+      "text": "    3.使用第三方机器对系统进行测试并进行优化，保证可靠性与可用性。",
+      "runs": [
+        {
+          "text": "    3.",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "使用第三方机器对系统进行测试并进行优化，保证可靠性与可用性。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 9,
+      "style": "Normal",
+      "text": "    4.完成一篇合格的毕业设计论文。",
+      "runs": [
+        {
+          "text": "    4.",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "完成一篇合格的毕业设计论文。",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 10,
+      "style": "Normal",
+      "text": "",
+      "runs": [],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 11,
+      "style": "Normal",
+      "text": "三、毕业设计（论文）进程安排",
+      "runs": [
+        {
+          "text": "三、毕业设计（论文）进程安排",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 14.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "table",
+      "block_index": 12,
+      "table_index": 1,
+      "rows": [
+        {
+          "row_index": 0,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "序号",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "序号",
+                  "runs": [
+                    {
+                      "text": "序号",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "设计（论文）各阶段内容",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "设计（论文）各阶段内容",
+                  "runs": [
+                    {
+                      "text": "设计（论文）各阶段内容",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "地点",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "地点",
+                  "runs": [
+                    {
+                      "text": "地点",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "起止日期",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "起止日期",
+                  "runs": [
+                    {
+                      "text": "起止日期",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 1,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "1",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "1",
+                  "runs": [
+                    {
+                      "text": "1",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "查找华为云IOTDA、MQTT协议以及LiteOS和OpenHarmony操作系统等技术的相关文献",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "查找华为云IOTDA、MQTT协议以及LiteOS和OpenHarmony操作系统等技术的相关文献",
+                  "runs": [
+                    {
+                      "text": "查找华为云",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "IOTDA",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "、",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "MQTT",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "协议以及",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "LiteOS",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "和",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "OpenHarmony",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "操作系统",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "等技术",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "的相关文献",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "工一309",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "工一309",
+                  "runs": [
+                    {
+                      "text": "工一",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "3",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "09",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "2026-11-30至2026-12-20",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "2026-11-30至2026-12-20",
+                  "runs": [
+                    {
+                      "text": "2",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "02",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "6",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-1",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "1",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "30",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "至",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "202",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "6",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-12-",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "2",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "0",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 2,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "2",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "2",
+                  "runs": [
+                    {
+                      "text": "2",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "深入了解智能家居系统领域的知识，明确系统的功能和需求",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "深入了解智能家居系统领域的知识，明确系统的功能和需求",
+                  "runs": [
+                    {
+                      "text": "深入了解",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "智能家居",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "系统领域的知识，明确系统的功能和需求",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "工一309",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "工一309",
+                  "runs": [
+                    {
+                      "text": "工一",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "3",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "09",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "2026-12-21至2026-12-31",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "2026-12-21至2026-12-31",
+                  "runs": [
+                    {
+                      "text": "2",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "02",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "6",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-12-",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "2",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "1",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "至",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "202",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "6",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-12-",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "31",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 3,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "3",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "3",
+                  "runs": [
+                    {
+                      "text": "3",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "设计系统，选择所需的硬件组件和传感器",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "设计系统，选择所需的硬件组件和传感器",
+                  "runs": [
+                    {
+                      "text": "设计系统，选择所需的硬件组件和传感器",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "工一309",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "工一309",
+                  "runs": [
+                    {
+                      "text": "工一",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "3",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "09",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "2026-12-31至2027-01-15",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "2026-12-31至2027-01-15",
+                  "runs": [
+                    {
+                      "text": "2",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "02",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "6",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-12-",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "31",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "至",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "202",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "7",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-01-15",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 4,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "4",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "4",
+                  "runs": [
+                    {
+                      "text": "4",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "开发和实施系统，包括编程、传感器集成和通信",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "开发和实施系统，包括编程、传感器集成和通信",
+                  "runs": [
+                    {
+                      "text": "开发和实施系统，包括编程、传感器集成和通信",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "工一309",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "工一309",
+                  "runs": [
+                    {
+                      "text": "工一",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "3",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "09",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "2027-01-16至2027-03-15",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "2027-01-16至2027-03-15",
+                  "runs": [
+                    {
+                      "text": "2",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "02",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "7",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-01-16",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "至",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "202",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "7",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-03-15",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 5,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "5",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "5",
+                  "runs": [
+                    {
+                      "text": "5",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "完成毕业论文初稿以及相似性检测",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "完成毕业论文初稿以及相似性检测",
+                  "runs": [
+                    {
+                      "text": "完成毕业论文初稿以及相似性检测",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "工一309",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "工一309",
+                  "runs": [
+                    {
+                      "text": "工一",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "3",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "09",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "2027-03-16至2027-04-20",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "2027-03-16至2027-04-20",
+                  "runs": [
+                    {
+                      "text": "2",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "02",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "7",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-03-16",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "至",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "202",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "7",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-04-20",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 6,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "6",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "6",
+                  "runs": [
+                    {
+                      "text": "6",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "根据初审意见完善设计及毕业论文修改稿",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "根据初审意见完善设计及毕业论文修改稿",
+                  "runs": [
+                    {
+                      "text": "根据初审意见完善设计及毕业论文修改稿",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "工一309",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "工一309",
+                  "runs": [
+                    {
+                      "text": "工一",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "3",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "09",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "2027-04-21至2027-05-10",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "2027-04-21至2027-05-10",
+                  "runs": [
+                    {
+                      "text": "2",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "02",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "7",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-04-21",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "至",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "202",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "7",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-05-10",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 7,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "7",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "7",
+                  "runs": [
+                    {
+                      "text": "7",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "准备论文答辩材料、答辩并完成论文终稿",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "准备论文答辩材料、答辩并完成论文终稿",
+                  "runs": [
+                    {
+                      "text": "准备论文答辩材料、答辩并完成论文终稿",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "工一309",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "工一309",
+                  "runs": [
+                    {
+                      "text": "工一",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "3",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "09",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "2027-05-11至2027-05-30",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "2027-05-11至2027-05-30",
+                  "runs": [
+                    {
+                      "text": "2",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "02",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "7",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-05-11",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "至",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "202",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "7",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "-05-3",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    },
+                    {
+                      "text": "0",
+                      "bold": null,
+                      "italic": null,
+                      "font_name": null,
+                      "font_size_pt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "row_index": 8,
+          "cells": [
+            {
+              "column_index": 0,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 1,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 2,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            },
+            {
+              "column_index": 3,
+              "text": "",
+              "paragraphs": [
+                {
+                  "paragraph_index": 0,
+                  "style": "Normal",
+                  "text": "",
+                  "runs": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 13,
+      "style": "Normal",
+      "text": "四、应收集的资料及主要参考文献",
+      "runs": [
+        {
+          "text": "四、应收集的资料及主要参考文献",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 14.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 14,
+      "style": "Normal",
+      "text": "[1]陈路遥,林峰,郭清锋.基于MQTT协议的智能家居数据传输系统[J].数字通信世界,2023(07):52-54.",
+      "runs": [
+        {
+          "text": "[1]",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "陈路遥",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": ",",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "林峰",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": ",",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "郭清锋",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": ".",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "基于",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "MQTT",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "协议的智能家居数据传输系统",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "[J].",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "数字通信世界",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": ",2023(07):52-54.",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 15,
+      "style": "Normal",
+      "text": "[2]纪锦. 基于物联网的居家老人智能安防系统设计[D].南京：南京信息工程大学,2023.",
+      "runs": [
+        {
+          "text": "[",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "2",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "]",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "纪锦",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": ". ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "基于物联网的居家老人智能安防系统设计",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "[D].",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "南京：南京信息工程大学",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": ",2023.",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 16,
+      "style": "Normal",
+      "text": "[3]孙飞飞.基于HarmonyOS的智能安防系统的应用设计与实现[J].黑龙江科学,2023,14(06):142-144.",
+      "runs": [
+        {
+          "text": "[",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "3",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "]",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "孙飞飞",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": ".",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "基于",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "HarmonyOS",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "的智能安防系统的应用设计与实现",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "[J].",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "黑龙江科学",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": ",2023,14(06):142-144.",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 17,
+      "style": "Normal",
+      "text": "[4]雷群泌.基于大数据技术的数字化城市智能安防系统设计[J].中国新技术新产品,2022(22):137-139.",
+      "runs": [
+        {
+          "text": "[",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "4",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "]",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "雷群泌",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": ".",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "基于大数据技术的数字化城市智能安防系统设计",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "[J].",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": "中国新技术新产品",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        },
+        {
+          "text": ",2022(22):137-139.",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": null
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 18,
+      "style": "Normal",
+      "text": "发出任务书日期： 2026年 11月 30 日       指导教师签名：",
+      "runs": [
+        {
+          "text": "发出任务书日期：",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": " ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "202",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "6",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "年",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": " ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "1",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "1",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "月",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": " ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "30",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": " ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "日",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "       ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "指导教师签名：",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 19,
+      "style": "Normal",
+      "text": "",
+      "runs": [],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 20,
+      "style": "Normal",
+      "text": "预计完成日期：  2027 年 5 月 30 日       专业负责人签章：",
+      "runs": [
+        {
+          "text": "预计完成日期：",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "  ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "202",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "7",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": " ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "年",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": " ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "5",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": " ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "月",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": " ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "3",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "0",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": " ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "日",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "       ",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "专业负责人签章：",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 21,
+      "style": "Normal",
+      "text": "",
+      "runs": [],
+      "alignment": null
+    },
+    {
+      "kind": "paragraph",
+      "block_index": 22,
+      "style": "Normal",
+      "text": "学院分管教学负责人签章：",
+      "runs": [
+        {
+          "text": "学院分管教学负责人签章",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        },
+        {
+          "text": "：",
+          "bold": null,
+          "italic": null,
+          "underline": null,
+          "font_name": null,
+          "font_size_pt": 12.0
+        }
+      ],
+      "alignment": null
+    }
+  ]
+}

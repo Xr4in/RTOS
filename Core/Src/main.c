@@ -130,6 +130,7 @@ int main(void)
   MX_GPIO_Init();
   MX_SPI3_Init();
   MX_USART2_UART_Init();
+  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   RS485_Init();/* 初始化 RS485 通信 */
   LCD_Init();/* 初始化 LCD */
@@ -282,9 +283,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
   if (htim->Instance == TIM7)
   {
     HAL_IncTick();
-    /* USER CODE BEGIN TIM7_Callback */
     lv_tick_inc(1);
-    /* USER CODE END TIM7_Callback */
   }
   /* USER CODE BEGIN Callback 1 */
 
