@@ -36,13 +36,20 @@ void ESP8266_ProcessRecovery(void);
 /* AT 命令执行结果 */
 typedef enum
 {
-    ESP8266_AT_RESULT_IDLE = 0,       /* 空闲 */
-    ESP8266_AT_RESULT_WAITING,        /* 等待响应 */
-    ESP8266_AT_RESULT_OK,             /* 收到 OK */
-    ESP8266_AT_RESULT_ERROR,          /* 收到 ERROR */
-    ESP8266_AT_RESULT_TIMEOUT,        /* 响应超时 */
-    ESP8266_AT_RESULT_SEND_ERROR,     /* 本地发送失败 */
-    ESP8266_AT_RESULT_OVERFLOW        /* 响应缓存溢出 */
+    ESP8266_AT_RESULT_IDLE = 0,
+    ESP8266_AT_RESULT_WAITING,
+    ESP8266_AT_RESULT_OK,
+    ESP8266_AT_RESULT_ERROR,
+    ESP8266_AT_RESULT_TIMEOUT,
+    ESP8266_AT_RESULT_SEND_ERROR,
+    ESP8266_AT_RESULT_OVERFLOW,
+
+    /* ESP8266 返回 >，允许发送数据 */
+    ESP8266_AT_RESULT_PROMPT,
+
+    /* ESP8266 返回 SEND OK */
+    ESP8266_AT_RESULT_SEND_OK
+
 } ESP8266_AT_Result;
 
 /* 启动一条 AT 命令，不等待响应 */
@@ -59,6 +66,12 @@ ESP8266_AT_Result ESP8266_AT_GetResult(void);
 
 /* 获取本次命令收到的原始响应 */
 const char *ESP8266_AT_GetResponse(void);
+
+/* 在收到 > 提示符后，发送指定长度的原始数据 */
+HAL_StatusTypeDef ESP8266_SendData(
+    const uint8_t *data,
+    uint16_t len
+);
 
 /* ESP8266 原始串口接收记录 */
 extern volatile uint16_t g_esp8266_rx_log_len;
