@@ -30,6 +30,14 @@ volatile uint32_t g_esp8266_uart_error_code = 0;
 volatile uint8_t g_esp8266_rx_recover_pending = 0;
 volatile uint32_t g_esp8266_rx_recover_count = 0;
 
+/* Wi-Fi 异步事件状态 */
+volatile uint8_t g_esp8266_wifi_connected = 0;
+volatile uint8_t g_esp8266_wifi_got_ip = 0;
+
+/* 用于识别跨多次 DMA 接收的异步事件 */
+static char esp8266_event_buffer[32] = {0};
+static uint8_t esp8266_event_buffer_len = 0;
+
 /* ================= AT 命令管理内部变量 ================= */
 
 #define ESP8266_AT_RESPONSE_SIZE    256U
@@ -159,6 +167,15 @@ ESP8266_AT_Result ESP8266_AT_Start(
 
     esp8266_at_response_len = 0U;
 
+    /* 清空 Wi-Fi 事件状态 */
+    memset(esp8266_event_buffer, 0,
+        sizeof(esp8266_event_buffer));
+
+    esp8266_event_buffer_len = 0U;
+
+    g_esp8266_wifi_connected = 0U;
+    g_esp8266_wifi_got_ip = 0U;
+
     esp8266_at_timeout_ms = timeout_ms;
 
     /* 发送 AT 命令 */
@@ -177,8 +194,10 @@ ESP8266_AT_Result ESP8266_AT_Start(
 
 
 /*
- * 在任务循环中反复调用。
- * 每次最多读取64字节，不会长时间阻塞任务。
+ * AT 命令和 Wi-Fi 异步事件处理。
+ *
+ * 即使 AT 命令已经收到 OK，也继续读取串口，
+ * 防止遗漏稍后到达的 WIFI CONNECTED / WIFI GOT IP。
  */
 void ESP8266_AT_Process(void)
 {
@@ -186,45 +205,91 @@ void ESP8266_AT_Process(void)
     uint16_t rx_len;
     uint16_t i;
 
+    rx_len = ESP8266_Read(rx_data, sizeof(rx_data));
+
+    for (i = 0U; i < rx_len; i++)
+    {
+        /* ================= 识别 Wi-Fi 异步事件 ================= */
+
+        if (esp8266_event_buffer_len <
+            (sizeof(esp8266_event_buffer) - 1U))
+        {
+            esp8266_event_buffer[
+                esp8266_event_buffer_len++
+            ] = (char)rx_data[i];
+        }
+        else
+        {
+            memmove(
+                esp8266_event_buffer,
+                &esp8266_event_buffer[1],
+                sizeof(esp8266_event_buffer) - 2U
+            );
+
+            esp8266_event_buffer[
+                sizeof(esp8266_event_buffer) - 2U
+            ] = (char)rx_data[i];
+        }
+
+        esp8266_event_buffer[
+            esp8266_event_buffer_len
+        ] = '\0';
+
+        if (strstr(esp8266_event_buffer,
+                   "WIFI CONNECTED") != NULL)
+        {
+            g_esp8266_wifi_connected = 1U;
+        }
+
+        if (strstr(esp8266_event_buffer,
+                   "WIFI GOT IP") != NULL)
+        {
+            g_esp8266_wifi_got_ip = 1U;
+        }
+
+        /* ================= 保存 AT 命令响应 ================= */
+
+        if (esp8266_at_result ==
+            ESP8266_AT_RESULT_WAITING)
+        {
+            if (esp8266_at_response_len <
+                (ESP8266_AT_RESPONSE_SIZE - 1U))
+            {
+                esp8266_at_response[
+                    esp8266_at_response_len++
+                ] = (char)rx_data[i];
+            }
+            else
+            {
+                esp8266_at_response[
+                    ESP8266_AT_RESPONSE_SIZE - 1U
+                ] = '\0';
+
+                esp8266_at_result =
+                    ESP8266_AT_RESULT_OVERFLOW;
+
+                return;
+            }
+        }
+    }
+
+    /* 保证响应字符串以 \0 结束 */
+    esp8266_at_response[esp8266_at_response_len] = '\0';
+
+    /* 已经结束的命令不再判断响应结果，但仍持续监听事件 */
     if (esp8266_at_result != ESP8266_AT_RESULT_WAITING)
     {
         return;
     }
 
-    rx_len = ESP8266_Read(rx_data, sizeof(rx_data));
-
-    /* 保存新收到的数据 */
-    for (i = 0U; i < rx_len; i++)
-    {
-        if (esp8266_at_response_len <
-            (ESP8266_AT_RESPONSE_SIZE - 1U))
-        {
-            esp8266_at_response[
-                esp8266_at_response_len++
-            ] = (char)rx_data[i];
-        }
-        else
-        {
-            esp8266_at_response[
-                ESP8266_AT_RESPONSE_SIZE - 1U
-            ] = '\0';
-
-            esp8266_at_result = ESP8266_AT_RESULT_OVERFLOW;
-            return;
-        }
-    }
-
-    /* 保证响应字符串始终以 \0 结束 */
-    esp8266_at_response[esp8266_at_response_len] = '\0';
-
-    /* 先判断 ERROR */
+    /* 判断 ESP8266 是否返回 ERROR */
     if (strstr(esp8266_at_response, "ERROR") != NULL)
     {
         esp8266_at_result = ESP8266_AT_RESULT_ERROR;
         return;
     }
 
-    /* 再判断 OK 响应行 */
+    /* 判断是否收到 OK */
     if ((strstr(esp8266_at_response, "\r\nOK\r\n") != NULL) ||
         (strstr(esp8266_at_response, "\nOK\r\n") != NULL) ||
         (strcmp(esp8266_at_response, "OK\r\n") == 0))
@@ -233,7 +298,7 @@ void ESP8266_AT_Process(void)
         return;
     }
 
-    /* 检查超时 */
+    /* 判断命令是否超时 */
     if ((HAL_GetTick() - esp8266_at_start_tick) >=
         esp8266_at_timeout_ms)
     {

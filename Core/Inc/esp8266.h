@@ -22,6 +22,9 @@ extern volatile uint32_t g_esp8266_rx_error;
 extern volatile uint32_t g_esp8266_uart_error_code;
 extern volatile uint8_t g_esp8266_rx_recover_pending;
 extern volatile uint32_t g_esp8266_rx_recover_count;
+/* ESP8266 Wi-Fi 异步事件标志 */
+extern volatile uint8_t g_esp8266_wifi_connected;
+extern volatile uint8_t g_esp8266_wifi_got_ip;
 
 void ESP8266_ProcessRecovery(void);
 

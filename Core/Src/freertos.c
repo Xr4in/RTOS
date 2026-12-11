@@ -48,7 +48,9 @@ typedef struct
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+/* ESP8266 手机热点配置 */
+#define ESP8266_WIFI_SSID       "Redmi"
+#define ESP8266_WIFI_PASSWORD   "12345678"
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -272,7 +274,7 @@ if (g_at_test_state == 0U)
     /* 上电3秒后启动测试 */
     if ((HAL_GetTick() - at_test_tick) >= 3000U)
     {
-        if (ESP8266_AT_Start("AT+CWMODE?", 3000U) ==
+        if (ESP8266_AT_Start("AT+CWJAP=\"" ESP8266_WIFI_SSID "\",\"" ESP8266_WIFI_PASSWORD "\"",30000U) ==
             ESP8266_AT_RESULT_WAITING)
         {
             g_at_test_state = 1U;
