@@ -29,6 +29,7 @@
 #include "lv_app.h"
 #include "xpt2046.h"
 #include "lvgl.h"
+#include "esp8266.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -67,6 +68,14 @@ extern volatile uint32_t g_modbus_error_count;
 extern volatile Modbus_Status g_modbus_last_status;
 extern volatile int16_t g_modbus_temperature;
 extern volatile uint16_t g_modbus_humidity;
+
+/* ESP8266 单次 AT 原始响应测试变量 */
+volatile HAL_StatusTypeDef g_at_tx_status = HAL_BUSY;
+volatile uint16_t g_at_rx_len = 0;
+volatile uint8_t g_at_ok = 0;
+
+/* 保存 ESP8266 返回的原始字节 */
+uint8_t g_at_rx_capture[64] = {0};
 /* USER CODE END Variables */
 /* Definitions for lvgl_task */
 osThreadId_t lvgl_taskHandle;
@@ -162,10 +171,64 @@ void MX_FREERTOS_Init(void) {
 void LVGLTask(void *argument)
 {
   /* USER CODE BEGIN LVGLTask */
-  /* Infinite loop */
   SensorMessage_t message;
 
+  
+  /* ESP8266 AT 单次响应捕获状态 */
+    uint32_t at_test_tick = 0;
+    uint8_t at_test_state = 0;
+    uint8_t esp_rx_sink[32];
+    uint16_t i;
+
+  /* ESP8266 调试标签 */
+  lv_obj_t *esp_debug_label;
+  uint32_t esp_debug_last_tick = 0;
+
   (void)argument;
+  
+  at_test_tick = HAL_GetTick();
+
+  /* 创建 ESP8266 调试标签 */
+  esp_debug_label = lv_label_create(lv_scr_act());
+
+  lv_label_set_text(
+    esp_debug_label,
+    "ESP RX:0 OV:0 ER:0 EC:00 RC:0"
+);
+
+
+  /* 设置位置，避免贴近屏幕底部 */
+  lv_obj_set_pos(esp_debug_label, 5, 195);
+
+  /* 设置字体 */
+  lv_obj_set_style_text_font(
+      esp_debug_label,
+      &lv_font_montserrat_14,
+      LV_PART_MAIN
+  );
+
+  /* 设置醒目的绿色文字 */
+  lv_obj_set_style_text_color(
+      esp_debug_label,
+      lv_color_hex(0x00FF00),
+      LV_PART_MAIN
+  );
+
+  /* 设置深色背景 */
+  lv_obj_set_style_bg_color(
+      esp_debug_label,
+      lv_color_hex(0x202020),
+      LV_PART_MAIN
+  );
+
+  lv_obj_set_style_bg_opa(
+      esp_debug_label,
+      LV_OPA_COVER,
+      LV_PART_MAIN
+  );
+
+  /* 确保标签显示在最前面 */
+  lv_obj_move_foreground(esp_debug_label);
 
   for (;;)
   {
@@ -196,8 +259,97 @@ void LVGLTask(void *argument)
           }
       }
 
+      /* 处理 ESP8266 UART 接收恢复 */
+      ESP8266_ProcessRecovery();
+
+
+      /* ESP8266 单次 AT 原始响应捕获测试 */
+if (at_test_state == 0U)
+{
+    /* 等待 STM32 启动后 3 秒 */
+    if ((HAL_GetTick() - at_test_tick) >= 3000U)
+    {
+        /* 清空发送 AT 之前的历史接收数据 */
+        while (ESP8266_Read(esp_rx_sink,
+                            sizeof(esp_rx_sink)) > 0U)
+        {
+            /* 只清除旧数据，不保存 */
+        }
+
+        /* 清空本次捕获区 */
+        for (i = 0U; i < sizeof(g_at_rx_capture); i++)
+        {
+            g_at_rx_capture[i] = 0U;
+        }
+
+        g_at_rx_len = 0U;
+        g_at_ok = 0U;
+
+        /* 发送一次 AT 命令 */
+        g_at_tx_status = ESP8266_SendCommand("AT");
+
+        /* 记录发送完成后的时间 */
+        at_test_tick = HAL_GetTick();
+
+        if (g_at_tx_status == HAL_OK)
+        {
+            /* 进入等待响应阶段 */
+            at_test_state = 1U;
+        }
+        else
+        {
+            /* 发送失败，不再自动重复发送 */
+            at_test_state = 2U;
+        }
+    }
+}
+else if (at_test_state == 1U)
+{
+    /* 发送 AT 后等待 1000ms，期间绝不读取接收缓冲区 */
+    if ((HAL_GetTick() - at_test_tick) >= 1000U)
+    {
+        /* 一次性读取最多 64 字节 */
+        g_at_rx_len = ESP8266_Read(
+            g_at_rx_capture,
+            sizeof(g_at_rx_capture)
+        );
+
+        /* 在实际接收长度内查找连续的 OK */
+        g_at_ok = 0U;
+
+        for (i = 0U; (i + 1U) < g_at_rx_len; i++)
+        {
+            if ((g_at_rx_capture[i] == 'O') &&
+                (g_at_rx_capture[i + 1U] == 'K'))
+            {
+                g_at_ok = 1U;
+                break;
+            }
+        }
+
+        /* 测试结束，不自动重复发送 */
+        at_test_state = 2U;
+    }
+}
+
       /* 扫描触摸 */
       XPT2046_Scan();
+
+            /* 每隔500ms刷新ESP8266接收状态 */
+      if ((HAL_GetTick() - esp_debug_last_tick) >= 500U)
+      {
+          esp_debug_last_tick = HAL_GetTick();
+
+          lv_label_set_text_fmt(
+                esp_debug_label,
+                "ESP RX:%lu OV:%lu ER:%lu EC:%02lX RC:%lu",
+                (unsigned long)g_esp8266_rx_count,
+                (unsigned long)g_esp8266_rx_overflow,
+                (unsigned long)g_esp8266_rx_error,
+                (unsigned long)g_esp8266_uart_error_code,
+                (unsigned long)g_esp8266_rx_recover_count
+          );  
+      }
 
       /* 处理 LVGL 定时器和界面刷新 */
       lv_timer_handler();

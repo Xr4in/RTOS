@@ -19,6 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "cmsis_os.h"
+#include "dma.h"
 #include "spi.h"
 #include "usart.h"
 #include "gpio.h"
@@ -34,6 +35,7 @@
 #include "lv_app.h"
 #include "rs485.h"
 #include "modbus.h"
+#include "esp8266.h"
 
 /* USER CODE END Includes */
 
@@ -128,10 +130,16 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_SPI3_Init();
   MX_USART2_UART_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
+  /* 启动 ESP8266 USART1 DMA 接收 */
+if (ESP8266_Init() != HAL_OK)
+{
+    Error_Handler();
+}
   RS485_Init();/* 初始化 RS485 通信 */
   LCD_Init();/* 初始化 LCD */
   XPT2046_Init();/* 初始化 XPT2046 */
