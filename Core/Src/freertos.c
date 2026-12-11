@@ -30,6 +30,7 @@
 #include "xpt2046.h"
 #include "lvgl.h"
 #include "esp8266.h"
+#include <string.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -69,13 +70,13 @@ extern volatile Modbus_Status g_modbus_last_status;
 extern volatile int16_t g_modbus_temperature;
 extern volatile uint16_t g_modbus_humidity;
 
-/* ESP8266 单次 AT 原始响应测试变量 */
-volatile HAL_StatusTypeDef g_at_tx_status = HAL_BUSY;
-volatile uint16_t g_at_rx_len = 0;
-volatile uint8_t g_at_ok = 0;
+/* ESP8266 AT 状态机测试变量 */
+volatile uint8_t g_at_test_state = 0;
+volatile uint8_t g_at_test_result = 0;
+volatile uint16_t g_at_response_len = 0;
 
-/* 保存 ESP8266 返回的原始字节 */
-uint8_t g_at_rx_capture[64] = {0};
+char g_at_response_capture[256] = {0};
+
 /* USER CODE END Variables */
 /* Definitions for lvgl_task */
 osThreadId_t lvgl_taskHandle;
@@ -176,9 +177,8 @@ void LVGLTask(void *argument)
   
   /* ESP8266 AT 单次响应捕获状态 */
     uint32_t at_test_tick = 0;
-    uint8_t at_test_state = 0;
-    uint8_t esp_rx_sink[32];
-    uint16_t i;
+    ESP8266_AT_Result at_result;
+    const char *at_response;
 
   /* ESP8266 调试标签 */
   lv_obj_t *esp_debug_label;
@@ -262,73 +262,51 @@ void LVGLTask(void *argument)
       /* 处理 ESP8266 UART 接收恢复 */
       ESP8266_ProcessRecovery();
 
+/* ================= ESP8266 AT 状态机测试 ================= */
 
-      /* ESP8266 单次 AT 原始响应捕获测试 */
-if (at_test_state == 0U)
+/* 持续处理 AT 响应 */
+ESP8266_AT_Process();
+
+if (g_at_test_state == 0U)
 {
-    /* 等待 STM32 启动后 3 秒 */
+    /* 上电3秒后启动测试 */
     if ((HAL_GetTick() - at_test_tick) >= 3000U)
     {
-        /* 清空发送 AT 之前的历史接收数据 */
-        while (ESP8266_Read(esp_rx_sink,
-                            sizeof(esp_rx_sink)) > 0U)
+        if (ESP8266_AT_Start("AT+CWMODE?", 3000U) ==
+            ESP8266_AT_RESULT_WAITING)
         {
-            /* 只清除旧数据，不保存 */
-        }
-
-        /* 清空本次捕获区 */
-        for (i = 0U; i < sizeof(g_at_rx_capture); i++)
-        {
-            g_at_rx_capture[i] = 0U;
-        }
-
-        g_at_rx_len = 0U;
-        g_at_ok = 0U;
-
-        /* 发送一次 AT 命令 */
-        g_at_tx_status = ESP8266_SendCommand("AT");
-
-        /* 记录发送完成后的时间 */
-        at_test_tick = HAL_GetTick();
-
-        if (g_at_tx_status == HAL_OK)
-        {
-            /* 进入等待响应阶段 */
-            at_test_state = 1U;
+            g_at_test_state = 1U;
         }
         else
         {
-            /* 发送失败，不再自动重复发送 */
-            at_test_state = 2U;
+            g_at_test_result = ESP8266_AT_RESULT_SEND_ERROR;
+            g_at_test_state = 2U;
         }
     }
 }
-else if (at_test_state == 1U)
+else if (g_at_test_state == 1U)
 {
-    /* 发送 AT 后等待 1000ms，期间绝不读取接收缓冲区 */
-    if ((HAL_GetTick() - at_test_tick) >= 1000U)
+    at_result = ESP8266_AT_GetResult();
+
+    if (at_result != ESP8266_AT_RESULT_WAITING)
     {
-        /* 一次性读取最多 64 字节 */
-        g_at_rx_len = ESP8266_Read(
-            g_at_rx_capture,
-            sizeof(g_at_rx_capture)
-        );
+        at_response = ESP8266_AT_GetResponse();
 
-        /* 在实际接收长度内查找连续的 OK */
-        g_at_ok = 0U;
+        /* 复制响应到 Keil Watch 变量 */
+        strncpy(g_at_response_capture,
+                at_response,
+                sizeof(g_at_response_capture) - 1U);
 
-        for (i = 0U; (i + 1U) < g_at_rx_len; i++)
-        {
-            if ((g_at_rx_capture[i] == 'O') &&
-                (g_at_rx_capture[i + 1U] == 'K'))
-            {
-                g_at_ok = 1U;
-                break;
-            }
-        }
+        g_at_response_capture[
+            sizeof(g_at_response_capture) - 1U
+        ] = '\0';
 
-        /* 测试结束，不自动重复发送 */
-        at_test_state = 2U;
+        g_at_response_len =
+            (uint16_t)strlen(g_at_response_capture);
+
+        g_at_test_result = (uint8_t)at_result;
+
+        g_at_test_state = 2U;
     }
 }
 

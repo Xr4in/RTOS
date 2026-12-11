@@ -25,4 +25,33 @@ extern volatile uint32_t g_esp8266_rx_recover_count;
 
 void ESP8266_ProcessRecovery(void);
 
+/* ================= ESP8266 AT 命令管理接口 ================= */
+
+/* AT 命令执行结果 */
+typedef enum
+{
+    ESP8266_AT_RESULT_IDLE = 0,       /* 空闲 */
+    ESP8266_AT_RESULT_WAITING,        /* 等待响应 */
+    ESP8266_AT_RESULT_OK,             /* 收到 OK */
+    ESP8266_AT_RESULT_ERROR,          /* 收到 ERROR */
+    ESP8266_AT_RESULT_TIMEOUT,        /* 响应超时 */
+    ESP8266_AT_RESULT_SEND_ERROR,     /* 本地发送失败 */
+    ESP8266_AT_RESULT_OVERFLOW        /* 响应缓存溢出 */
+} ESP8266_AT_Result;
+
+/* 启动一条 AT 命令，不等待响应 */
+ESP8266_AT_Result ESP8266_AT_Start(
+    const char *command,
+    uint32_t timeout_ms
+);
+
+/* 在任务循环中反复调用，处理接收数据和超时 */
+void ESP8266_AT_Process(void);
+
+/* 获取当前 AT 命令执行状态 */
+ESP8266_AT_Result ESP8266_AT_GetResult(void);
+
+/* 获取本次命令收到的原始响应 */
+const char *ESP8266_AT_GetResponse(void);
+
 #endif

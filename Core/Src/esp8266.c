@@ -30,6 +30,20 @@ volatile uint32_t g_esp8266_uart_error_code = 0;
 volatile uint8_t g_esp8266_rx_recover_pending = 0;
 volatile uint32_t g_esp8266_rx_recover_count = 0;
 
+/* ================= AT 命令管理内部变量 ================= */
+
+#define ESP8266_AT_RESPONSE_SIZE    256U
+#define ESP8266_AT_READ_CHUNK_SIZE  64U
+
+static ESP8266_AT_Result esp8266_at_result =
+    ESP8266_AT_RESULT_IDLE;
+
+static uint32_t esp8266_at_start_tick = 0;
+static uint32_t esp8266_at_timeout_ms = 0;
+
+static char esp8266_at_response[ESP8266_AT_RESPONSE_SIZE];
+static uint16_t esp8266_at_response_len = 0;
+
 /*
  * 将 DMA 缓冲区中新收到的数据搬运到软件环形缓冲区。
  * 由 HAL_UARTEx_RxEventCallback 在中断上下文中调用。
@@ -108,6 +122,137 @@ HAL_StatusTypeDef ESP8266_SendCommand(const char *command)
         length + 2U,
         100U
     );
+}
+
+/* ================= AT 命令管理 ================= */
+
+/*
+ * 启动一条 AT 命令。
+ * 本函数只负责清理旧数据和发送命令，不等待响应。
+ */
+ESP8266_AT_Result ESP8266_AT_Start(
+    const char *command,
+    uint32_t timeout_ms)
+{
+    uint8_t discard[64];
+
+    if (command == NULL || timeout_ms == 0U)
+    {
+        return ESP8266_AT_RESULT_SEND_ERROR;
+    }
+
+    /* 上一条命令尚未结束时，不允许启动新命令 */
+    if (esp8266_at_result == ESP8266_AT_RESULT_WAITING)
+    {
+        return ESP8266_AT_RESULT_WAITING;
+    }
+
+    /* 清理上一条命令遗留的接收数据 */
+    while (ESP8266_Available() > 0U)
+    {
+        (void)ESP8266_Read(discard, sizeof(discard));
+    }
+
+    /* 清空本次响应缓存 */
+    memset(esp8266_at_response, 0,
+           sizeof(esp8266_at_response));
+
+    esp8266_at_response_len = 0U;
+
+    esp8266_at_timeout_ms = timeout_ms;
+
+    /* 发送 AT 命令 */
+    if (ESP8266_SendCommand(command) != HAL_OK)
+    {
+        esp8266_at_result = ESP8266_AT_RESULT_SEND_ERROR;
+        return esp8266_at_result;
+    }
+
+    esp8266_at_start_tick = HAL_GetTick();
+
+    esp8266_at_result = ESP8266_AT_RESULT_WAITING;
+
+    return esp8266_at_result;
+}
+
+
+/*
+ * 在任务循环中反复调用。
+ * 每次最多读取64字节，不会长时间阻塞任务。
+ */
+void ESP8266_AT_Process(void)
+{
+    uint8_t rx_data[ESP8266_AT_READ_CHUNK_SIZE];
+    uint16_t rx_len;
+    uint16_t i;
+
+    if (esp8266_at_result != ESP8266_AT_RESULT_WAITING)
+    {
+        return;
+    }
+
+    rx_len = ESP8266_Read(rx_data, sizeof(rx_data));
+
+    /* 保存新收到的数据 */
+    for (i = 0U; i < rx_len; i++)
+    {
+        if (esp8266_at_response_len <
+            (ESP8266_AT_RESPONSE_SIZE - 1U))
+        {
+            esp8266_at_response[
+                esp8266_at_response_len++
+            ] = (char)rx_data[i];
+        }
+        else
+        {
+            esp8266_at_response[
+                ESP8266_AT_RESPONSE_SIZE - 1U
+            ] = '\0';
+
+            esp8266_at_result = ESP8266_AT_RESULT_OVERFLOW;
+            return;
+        }
+    }
+
+    /* 保证响应字符串始终以 \0 结束 */
+    esp8266_at_response[esp8266_at_response_len] = '\0';
+
+    /* 先判断 ERROR */
+    if (strstr(esp8266_at_response, "ERROR") != NULL)
+    {
+        esp8266_at_result = ESP8266_AT_RESULT_ERROR;
+        return;
+    }
+
+    /* 再判断 OK 响应行 */
+    if ((strstr(esp8266_at_response, "\r\nOK\r\n") != NULL) ||
+        (strstr(esp8266_at_response, "\nOK\r\n") != NULL) ||
+        (strcmp(esp8266_at_response, "OK\r\n") == 0))
+    {
+        esp8266_at_result = ESP8266_AT_RESULT_OK;
+        return;
+    }
+
+    /* 检查超时 */
+    if ((HAL_GetTick() - esp8266_at_start_tick) >=
+        esp8266_at_timeout_ms)
+    {
+        esp8266_at_result = ESP8266_AT_RESULT_TIMEOUT;
+    }
+}
+
+
+/* 获取当前 AT 命令结果 */
+ESP8266_AT_Result ESP8266_AT_GetResult(void)
+{
+    return esp8266_at_result;
+}
+
+
+/* 获取本次 AT 命令原始响应 */
+const char *ESP8266_AT_GetResponse(void)
+{
+    return esp8266_at_response;
 }
 
 /* 初始化 DMA + IDLE 接收 */
