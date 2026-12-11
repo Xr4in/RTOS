@@ -72,12 +72,22 @@ extern volatile Modbus_Status g_modbus_last_status;
 extern volatile int16_t g_modbus_temperature;
 extern volatile uint16_t g_modbus_humidity;
 
-/* ESP8266 AT 状态机测试变量 */
+/* ESP8266 Wi-Fi 和 IP 查询测试变量 */
 volatile uint8_t g_at_test_state = 0;
-volatile uint8_t g_at_test_result = 0;
-volatile uint16_t g_at_response_len = 0;
 
+/* 最终 AT+CIFSR 查询结果 */
+volatile uint8_t g_at_test_result = 0;
+
+/* Wi-Fi 连接命令结果 */
+volatile uint8_t g_wifi_join_result = 0;
+
+/* IP 查询响应 */
+volatile uint16_t g_at_response_len = 0;
 char g_at_response_capture[256] = {0};
+
+/* 保存 Wi-Fi 连接命令原始响应 */
+volatile uint16_t g_wifi_join_response_len = 0;
+char g_wifi_join_response_capture[256] = {0};
 
 /* USER CODE END Variables */
 /* Definitions for lvgl_task */
@@ -264,28 +274,36 @@ void LVGLTask(void *argument)
       /* 处理 ESP8266 UART 接收恢复 */
       ESP8266_ProcessRecovery();
 
-/* ================= ESP8266 AT 状态机测试 ================= */
+/* ================= ESP8266 Wi-Fi / IP 测试 ================= */
 
-/* 持续处理 AT 响应 */
+/* 持续处理 ESP8266 接收数据 */
 ESP8266_AT_Process();
 
+/* 状态0：等待3秒，启动手机热点连接 */
 if (g_at_test_state == 0U)
 {
-    /* 上电3秒后启动测试 */
     if ((HAL_GetTick() - at_test_tick) >= 3000U)
     {
-        if (ESP8266_AT_Start("AT+CWJAP=\"" ESP8266_WIFI_SSID "\",\"" ESP8266_WIFI_PASSWORD "\"",30000U) ==
-            ESP8266_AT_RESULT_WAITING)
+        if (ESP8266_AT_Start(
+                "AT+CWJAP=\"" ESP8266_WIFI_SSID "\",\"" ESP8266_WIFI_PASSWORD "\"",
+                30000U) == ESP8266_AT_RESULT_WAITING)
         {
             g_at_test_state = 1U;
         }
         else
         {
-            g_at_test_result = ESP8266_AT_RESULT_SEND_ERROR;
-            g_at_test_state = 2U;
+            g_wifi_join_result =
+                ESP8266_AT_RESULT_SEND_ERROR;
+
+            g_at_test_result =
+                ESP8266_AT_RESULT_SEND_ERROR;
+
+            g_at_test_state = 5U;
         }
     }
 }
+
+/* 状态1：等待手机热点连接命令结果 */
 else if (g_at_test_state == 1U)
 {
     at_result = ESP8266_AT_GetResult();
@@ -294,10 +312,79 @@ else if (g_at_test_state == 1U)
     {
         at_response = ESP8266_AT_GetResponse();
 
-        /* 复制响应到 Keil Watch 变量 */
-        strncpy(g_at_response_capture,
-                at_response,
-                sizeof(g_at_response_capture) - 1U);
+        strncpy(
+            g_wifi_join_response_capture,
+            at_response,
+            sizeof(g_wifi_join_response_capture) - 1U
+        );
+
+        g_wifi_join_response_capture[
+            sizeof(g_wifi_join_response_capture) - 1U
+        ] = '\0';
+
+        g_wifi_join_response_len =
+            (uint16_t)strlen(g_wifi_join_response_capture);
+
+        g_wifi_join_result = (uint8_t)at_result;
+
+        if (at_result == ESP8266_AT_RESULT_OK)
+        {
+            /* 开始等待 WIFI GOT IP */
+            at_test_tick = HAL_GetTick();
+            g_at_test_state = 2U;
+        }
+        else
+        {
+            g_at_test_result = (uint8_t)at_result;
+            g_at_test_state = 5U;
+        }
+    }
+}
+
+/* 状态2：等待 ESP8266 获取 IP */
+else if (g_at_test_state == 2U)
+{
+    if (g_esp8266_wifi_got_ip != 0U)
+    {
+        g_at_test_state = 3U;
+    }
+    else if ((HAL_GetTick() - at_test_tick) >= 10000U)
+    {
+        /* 命令已成功，但没有观察到获取IP事件 */
+        g_at_test_result = ESP8266_AT_RESULT_TIMEOUT;
+        g_at_test_state = 5U;
+    }
+}
+
+/* 状态3：发送 IP 查询命令 */
+else if (g_at_test_state == 3U)
+{
+    if (ESP8266_AT_Start("AT+CIFSR", 5000U) ==
+        ESP8266_AT_RESULT_WAITING)
+    {
+        g_at_test_state = 4U;
+    }
+    else
+    {
+        g_at_test_result = ESP8266_AT_RESULT_SEND_ERROR;
+        g_at_test_state = 5U;
+    }
+}
+
+/* 状态4：等待 IP 查询结果 */
+else if (g_at_test_state == 4U)
+{
+    at_result = ESP8266_AT_GetResult();
+
+    if (at_result != ESP8266_AT_RESULT_WAITING)
+    {
+        at_response = ESP8266_AT_GetResponse();
+
+        strncpy(
+            g_at_response_capture,
+            at_response,
+            sizeof(g_at_response_capture) - 1U
+        );
 
         g_at_response_capture[
             sizeof(g_at_response_capture) - 1U
@@ -308,9 +395,11 @@ else if (g_at_test_state == 1U)
 
         g_at_test_result = (uint8_t)at_result;
 
-        g_at_test_state = 2U;
+        g_at_test_state = 5U;
     }
 }
+
+/* 状态5：测试完成 */
 
       /* 扫描触摸 */
       XPT2046_Scan();

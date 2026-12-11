@@ -173,8 +173,6 @@ ESP8266_AT_Result ESP8266_AT_Start(
 
     esp8266_event_buffer_len = 0U;
 
-    g_esp8266_wifi_connected = 0U;
-    g_esp8266_wifi_got_ip = 0U;
 
     esp8266_at_timeout_ms = timeout_ms;
 
