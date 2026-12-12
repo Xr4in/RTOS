@@ -32,6 +32,7 @@
 #include "esp8266.h"
 #include <string.h>
 #include "mqtt.h"
+#include <stdio.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -99,6 +100,30 @@ char g_wifi_join_response_capture[256] = {0};
 volatile uint8_t g_tcp_mux_result = 0;
 /* TCP 连接命令结果 */
 volatile uint8_t g_tcp_connect_result = 0;
+
+/* MQTT CONNECT 实际发送与应答测试 */
+volatile uint8_t g_mqtt_connect_state = 0U;
+
+/*
+ * 0：等待
+ * 1：CONNACK 成功
+ * 2：Broker 拒绝连接
+ * 3：等待超时
+ * 4：发送失败
+ * 5：TCP 提前断开
+ */
+volatile uint8_t g_mqtt_connack_result = 0U;
+
+volatile char g_mqtt_send_response_capture[128] = {0};
+volatile uint8_t g_mqtt_tcp_closed_stage = 0U;
+volatile uint8_t g_mqtt_tcp_closed_before_payload = 0U;
+
+/* MQTT 失败位置诊断 */
+volatile uint8_t g_mqtt_fail_stage = 0U;
+volatile uint8_t g_mqtt_fail_at_result = 0U;
+
+volatile uint8_t g_mqtt_connack_bytes[4] = {0};
+volatile uint16_t g_mqtt_connack_len = 0U;
 
 /* USER CODE END Variables */
 /* Definitions for lvgl_task */
@@ -203,6 +228,11 @@ void LVGLTask(void *argument)
             ESP8266_AT_Result at_result;
             const char *at_response;
 
+        char mqtt_cipsend_command[32];
+        uint8_t mqtt_connack_buffer[4];
+        uint16_t mqtt_connack_read_len;
+        uint32_t mqtt_connack_tick = 0U;
+
         /* ESP8266 调试标签 */
         lv_obj_t *esp_debug_label;
         uint32_t esp_debug_last_tick = 0;
@@ -221,7 +251,7 @@ void LVGLTask(void *argument)
 
 
         /* 设置位置，避免贴近屏幕底部 */
-        lv_obj_set_pos(esp_debug_label, 5, 195);
+        lv_obj_set_pos(esp_debug_label, 5, 145);
 
         /* 设置字体 */
         lv_obj_set_style_text_font(
@@ -474,7 +504,7 @@ void LVGLTask(void *argument)
         else if (g_at_test_state == 7U)
         {
             if (ESP8266_AT_Start(
-                    "AT+CIPSTART=\"TCP\",\"test.mosquitto.org\",1883",
+                    "AT+CIPSTART=\"TCP\",\"broker.emqx.io\",1883",
                     20000U) == ESP8266_AT_RESULT_WAITING)
             {
                 at_test_tick = HAL_GetTick();
@@ -520,25 +550,256 @@ void LVGLTask(void *argument)
             }
         }
 
-        /* 状态9：TCP 测试完成 */
+        /* ================= MQTT CONNECT 测试 ================= */
 
+        /* 状态9：启动 CIPSEND，申请发送 MQTT CONNECT */
+        else if (g_at_test_state == 9U)
+        {
+            if ((g_esp8266_tcp_closed != 0U) &&
+                (g_mqtt_tcp_closed_stage == 0U))
+            {
+                g_mqtt_tcp_closed_stage = 9U;
+            }
+            if (g_esp8266_tcp_connected == 0U)
+            {
+                g_mqtt_connack_result = 5U;
+                g_mqtt_connect_state = 1U;
+                g_at_test_state = 13U;
+            }
+            else
+            {
+                snprintf(
+                    mqtt_cipsend_command,
+                    sizeof(mqtt_cipsend_command),
+                    "AT+CIPSEND=%u",
+                    (unsigned int)g_mqtt_test_packet_len
+                );
+
+                if (ESP8266_AT_Start(
+                        mqtt_cipsend_command,
+                        5000U) == ESP8266_AT_RESULT_WAITING)
+                {
+                    g_at_test_state = 10U;
+                    g_mqtt_connect_state = 2U;
+                }
+                else
+                {
+                    g_mqtt_fail_stage = 9U;
+                    g_mqtt_fail_at_result = (uint8_t)ESP8266_AT_GetResult();
+
+                    g_mqtt_connack_result = 4U;
+                    g_mqtt_connect_state = 1U;
+                    g_at_test_state = 13U;
+                }
+            }
+        }
+
+        /* 状态10：等待 ESP8266 返回 > */
+        else if (g_at_test_state == 10U)
+        {
+            at_result = ESP8266_AT_GetResult();
+
+            if ((g_esp8266_tcp_closed != 0U) &&
+                (g_mqtt_tcp_closed_stage == 0U))
+            {
+                g_mqtt_tcp_closed_stage = 10U;
+            }
+            if (at_result == ESP8266_AT_RESULT_PROMPT)
+            {
+                /*
+                 * 记录消费发送提示符时是否已经看到 CLOSED。
+                 * 该值只表示解析层已知状态；若 CLOSED 随后才被解析，
+                 * 需要结合事件轨迹判断其与 Recv/SEND FAIL 的先后。
+                 */
+                g_mqtt_tcp_closed_before_payload =
+                    g_esp8266_tcp_closed;
+
+                if (ESP8266_SendData(
+                        g_mqtt_test_packet,
+                        g_mqtt_test_packet_len) == HAL_OK)
+                {
+                    g_at_test_state = 11U;
+                    g_mqtt_connect_state = 3U;
+                }
+                else
+                {
+                    g_mqtt_connack_result = 4U;
+                    g_mqtt_connect_state = 1U;
+                    g_at_test_state = 13U;
+                }
+            }
+            else if (at_result != ESP8266_AT_RESULT_WAITING)
+            {
+                g_mqtt_fail_stage = 10U;
+                g_mqtt_fail_at_result = (uint8_t)at_result;
+
+                g_mqtt_connack_result = 4U;
+                g_mqtt_connect_state = 1U;
+                g_at_test_state = 13U;
+            }
+        }
+
+        /* 状态11：等待 ESP8266 返回 SEND OK */
+        else if (g_at_test_state == 11U)
+        {
+            at_result = ESP8266_AT_GetResult();
+
+            if ((g_esp8266_tcp_closed != 0U) &&
+                (g_mqtt_tcp_closed_stage == 0U))
+            {
+                g_mqtt_tcp_closed_stage = 11U;
+            }
+            if (at_result == ESP8266_AT_RESULT_SEND_OK)
+            {
+                mqtt_connack_tick = HAL_GetTick();
+
+                g_mqtt_connack_len = 0U;
+                g_mqtt_connack_result = 0U;
+
+                g_mqtt_connect_state = 4U;
+                g_at_test_state = 12U;
+            }
+            else if (at_result != ESP8266_AT_RESULT_WAITING)
+            {
+                at_response = ESP8266_AT_GetResponse();
+
+                strncpy(
+                    (char *)g_mqtt_send_response_capture,
+                    at_response,
+                    sizeof(g_mqtt_send_response_capture) - 1U
+                );
+
+                g_mqtt_send_response_capture[
+                    sizeof(g_mqtt_send_response_capture) - 1U
+                ] = '\0';
+
+                g_mqtt_fail_stage = 11U;
+                g_mqtt_fail_at_result = (uint8_t)at_result;
+
+                g_mqtt_connack_result = 4U;
+                g_mqtt_connect_state = 1U;
+                g_at_test_state = 13U;
+            }
+        }
+
+        /* 状态12：等待 MQTT CONNACK */
+        else if (g_at_test_state == 12U)
+        {
+            if ((g_esp8266_tcp_closed != 0U) &&
+                (g_mqtt_tcp_closed_stage == 0U))
+            {
+                g_mqtt_tcp_closed_stage = 12U;
+            }
+            /* 检查 TCP 是否收到数据 */
+            if (ESP8266_TcpAvailable() >= 4U)
+            {
+                mqtt_connack_read_len = ESP8266_TcpRead(
+                    mqtt_connack_buffer,
+                    sizeof(mqtt_connack_buffer)
+                );
+
+                g_mqtt_connack_len = mqtt_connack_read_len;
+
+                if (mqtt_connack_read_len == 4U)
+                {
+                    uint8_t i;
+
+                    for (i = 0U; i < 4U; i++)
+                    {
+                        g_mqtt_connack_bytes[i] =
+                            mqtt_connack_buffer[i];
+                    }
+
+                    /*
+                    * MQTT 3.1.1 CONNACK：
+                    * 20 02 00 00 = 连接成功
+                    */
+                    if ((mqtt_connack_buffer[0] == 0x20U) &&
+                        (mqtt_connack_buffer[1] == 0x02U) &&
+                        (mqtt_connack_buffer[2] == 0x00U) &&
+                        (mqtt_connack_buffer[3] == 0x00U))
+                    {
+                        g_mqtt_connack_result = 1U;
+                    }
+                    else if ((mqtt_connack_buffer[0] == 0x20U) &&
+                            (mqtt_connack_buffer[1] == 0x02U))
+                    {
+                        g_mqtt_connack_result = 2U;
+                    }
+                    else
+                    {
+                        g_mqtt_fail_stage = 12U;
+                        g_mqtt_fail_at_result = (uint8_t)ESP8266_AT_GetResult();
+
+                        g_mqtt_connack_result = 4U;
+                    }
+
+                    g_mqtt_connect_state = 5U;
+                    g_at_test_state = 13U;
+                }
+            }
+
+            /* Broker 提前断开 */
+            else if (g_esp8266_tcp_closed != 0U)
+            {
+                g_mqtt_connack_result = 5U;
+                g_mqtt_connect_state = 1U;
+                g_at_test_state = 13U;
+            }
+
+            /* 等待 CONNACK 最多5秒 */
+            else if ((HAL_GetTick() - mqtt_connack_tick) >= 5000U)
+            {
+                g_mqtt_connack_result = 3U;
+                g_mqtt_connect_state = 1U;
+                g_at_test_state = 13U;
+            }
+        }
+
+        /* 状态13：本轮 MQTT CONNECT 测试结束 */
+        else if (g_at_test_state == 13U)
+        {
+            /* 保留结果供 Keil Watch 和 LCD 观察 */
+        }
         /* 扫描触摸 */
         XPT2046_Scan();
 
-                /* 每隔500ms刷新ESP8266接收状态 */
+        /* 每隔500ms刷新ESP8266网络调试状态 */
         if ((HAL_GetTick() - esp_debug_last_tick) >= 500U)
         {
             esp_debug_last_tick = HAL_GetTick();
 
             lv_label_set_text_fmt(
-                    esp_debug_label,
-                    "ESP RX:%lu OV:%lu ER:%lu EC:%02lX RC:%lu",
-                    (unsigned long)g_esp8266_rx_count,
-                    (unsigned long)g_esp8266_rx_overflow,
-                    (unsigned long)g_esp8266_rx_error,
-                    (unsigned long)g_esp8266_uart_error_code,
-                    (unsigned long)g_esp8266_rx_recover_count
-            );  
+                esp_debug_label,
+
+                "ESP STATE:%u\n"
+                "WIFI:%u IP:%u TCP:%u CLOSED:%u\n"
+                "JOIN:%u IPQ:%u MUX:%u TCPQ:%u\n"
+                "UART RX:%lu ER:%lu\n"
+                "TCP RX:%u TOV:%lu\n"
+                "MSTATE:%u MRESULT:%u",
+
+                (unsigned int)g_at_test_state,
+
+                (unsigned int)g_esp8266_wifi_connected,
+                (unsigned int)g_esp8266_wifi_got_ip,
+                (unsigned int)g_esp8266_tcp_connected,
+                (unsigned int)g_esp8266_tcp_closed,
+
+                (unsigned int)g_wifi_join_result,
+                (unsigned int)g_at_test_result,
+                (unsigned int)g_tcp_mux_result,
+                (unsigned int)g_tcp_connect_result,
+
+                (unsigned long)g_esp8266_rx_count,
+                (unsigned long)g_esp8266_rx_error,
+
+                (unsigned int)ESP8266_TcpAvailable(),
+                (unsigned long)g_esp8266_tcp_rx_overflow,
+
+                (unsigned int)g_mqtt_connect_state,
+                (unsigned int)g_mqtt_connack_result
+            );
         }
 
         /* 处理 LVGL 定时器和界面刷新 */

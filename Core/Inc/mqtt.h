@@ -4,6 +4,7 @@
 
 #include <stdint.h>
 
+
 /* MQTT 3.1.1 CONNECT 报文生成接口 */
 
 /*
