@@ -57,12 +57,21 @@ typedef struct
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-/* MQTT CONNECT 报文生成测试 */
+/* MQTT PUBLISH 报文生成测试 */
 uint8_t g_mqtt_test_packet[128];
-
 uint16_t g_mqtt_test_packet_len = 0U;
-
 volatile uint8_t g_mqtt_test_result = 0U;
+
+uint8_t g_mqtt_publish_packet[256];
+uint16_t g_mqtt_publish_packet_len = 0U;
+volatile uint8_t g_mqtt_publish_test_result = 0U;
+
+/* MQTT PUBLISH 实际发送结果
+ * 0：等待发送
+ * 1：ESP8266 返回 SEND OK
+ * 2：发送失败
+ */
+volatile uint8_t g_mqtt_publish_send_result = 0U;
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -103,6 +112,7 @@ volatile uint8_t g_tcp_connect_result = 0;
 
 /* MQTT CONNECT 实际发送与应答测试 */
 volatile uint8_t g_mqtt_connect_state = 0U;
+
 
 /*
  * 0：等待
@@ -233,6 +243,21 @@ void LVGLTask(void *argument)
         uint16_t mqtt_connack_read_len;
         uint32_t mqtt_connack_tick = 0U;
 
+        /* MQTT 定时上传控制 */
+        uint32_t mqtt_publish_tick = 0U;
+        uint8_t mqtt_publish_wait_started = 0U;
+
+        /* MQTT/TCP 重连等待控制 */
+        uint32_t mqtt_reconnect_tick = 0U;
+        uint8_t mqtt_reconnect_wait_started = 0U;
+
+        /* MQTT 实时温湿度数据 */
+        char mqtt_publish_payload[96];
+        int32_t mqtt_temperature_x10;
+        uint32_t mqtt_temperature_abs_x10;
+        uint16_t mqtt_humidity_x10;
+        const char *mqtt_temperature_sign;
+
         /* ESP8266 调试标签 */
         lv_obj_t *esp_debug_label;
         uint32_t esp_debug_last_tick = 0;
@@ -301,6 +326,9 @@ void LVGLTask(void *argument)
             g_mqtt_test_result = 2U;
         }
 
+        /* 等待传感器数据就绪后，再动态生成 MQTT PUBLISH */
+        g_mqtt_publish_packet_len = 0U;
+        g_mqtt_publish_test_result = 0U;
 
         for (;;)
         {
@@ -503,6 +531,10 @@ void LVGLTask(void *argument)
         /* 状态7：启动 TCP 连接 */
         else if (g_at_test_state == 7U)
         {
+            /* 清除上一次 TCP 连接的状态 */
+            g_esp8266_tcp_connected = 0U;
+            g_esp8266_tcp_closed = 0U;
+
             if (ESP8266_AT_Start(
                     "AT+CIPSTART=\"TCP\",\"broker.emqx.io\",1883",
                     20000U) == ESP8266_AT_RESULT_WAITING)
@@ -514,7 +546,7 @@ void LVGLTask(void *argument)
             {
                 g_tcp_connect_result = ESP8266_AT_RESULT_SEND_ERROR;
                 g_at_test_result = ESP8266_AT_RESULT_SEND_ERROR;
-                g_at_test_state = 9U;
+                g_at_test_state = 13U;
             }
         }
 
@@ -734,8 +766,19 @@ void LVGLTask(void *argument)
                         g_mqtt_connack_result = 4U;
                     }
 
-                    g_mqtt_connect_state = 5U;
-                    g_at_test_state = 13U;
+                    /* CONNACK 成功，且 TCP 仍然连接，开始 PUBLISH */
+                    if ((g_mqtt_connack_result == 1U) &&
+                        (g_esp8266_tcp_connected != 0U))
+                    {
+                        g_mqtt_publish_send_result = 0U;
+                        g_mqtt_connect_state = 5U;
+                        g_at_test_state = 14U;
+                    }
+                    else
+                    {
+                        g_mqtt_connect_state = 1U;
+                        g_at_test_state = 13U;
+                    }
                 }
             }
 
@@ -756,51 +799,280 @@ void LVGLTask(void *argument)
             }
         }
 
-        /* 状态13：本轮 MQTT CONNECT 测试结束 */
+        /* 状态13：等待后重新建立 TCP 和 MQTT */
         else if (g_at_test_state == 13U)
         {
-            /* 保留结果供 Keil Watch 和 LCD 观察 */
-        }
-        /* 扫描触摸 */
-        XPT2046_Scan();
+            /* 第一次进入时记录时间 */
+            if (mqtt_reconnect_wait_started == 0U)
+            {
+                mqtt_reconnect_tick = HAL_GetTick();
+                mqtt_reconnect_wait_started = 1U;
+            }
 
-        /* 每隔500ms刷新ESP8266网络调试状态 */
-        if ((HAL_GetTick() - esp_debug_last_tick) >= 500U)
+            /* 每隔5秒检查一次是否可以重连 */
+            else if ((HAL_GetTick() - mqtt_reconnect_tick) >= 5000U)
+            {
+                if (g_esp8266_wifi_got_ip != 0U)
+                {
+                    mqtt_reconnect_wait_started = 0U;
+
+                    /* Wi-Fi 已恢复，但 TCP 已断开 */
+                    if ((g_esp8266_tcp_connected == 0U) ||
+                        (g_esp8266_tcp_closed != 0U))
+                    {
+                        g_at_test_state = 7U;
+                    }
+                    else
+                    {
+                        /* TCP 仍然连接，重新进行 MQTT CONNECT */
+                        g_mqtt_connack_result = 0U;
+                        g_mqtt_connect_state = 0U;
+                        g_at_test_state = 9U;
+                    }
+                }
+            }
+        }
+
+        /* ================= MQTT PUBLISH 发送 ================= */
+
+        /* 状态14：读取真实传感器数据，构造并申请发送 MQTT PUBLISH */
+        else if (g_at_test_state == 14U)
         {
-            esp_debug_last_tick = HAL_GetTick();
+            /* 检查 TCP 连接和传感器是否至少成功采集过一次 */
+            if ((g_esp8266_tcp_connected == 0U) ||
+                (g_modbus_ok_count == 0U))
+            {
+                g_mqtt_publish_send_result = 2U;
+                g_mqtt_fail_stage = 14U;
 
-            lv_label_set_text_fmt(
-                esp_debug_label,
+                g_at_test_state = 17U;
+            }
+            else
+            {
+                /* 读取最近一次有效的温湿度数据 */
+                mqtt_temperature_x10 =
+                    (int32_t)g_modbus_temperature;
 
-                "ESP STATE:%u\n"
-                "WIFI:%u IP:%u TCP:%u CLOSED:%u\n"
-                "JOIN:%u IPQ:%u MUX:%u TCPQ:%u\n"
-                "UART RX:%lu ER:%lu\n"
-                "TCP RX:%u TOV:%lu\n"
-                "MSTATE:%u MRESULT:%u",
+                mqtt_humidity_x10 = g_modbus_humidity;
 
-                (unsigned int)g_at_test_state,
+                /* 处理温度正负号 */
+                if (mqtt_temperature_x10 < 0)
+                {
+                    mqtt_temperature_sign = "-";
 
-                (unsigned int)g_esp8266_wifi_connected,
-                (unsigned int)g_esp8266_wifi_got_ip,
-                (unsigned int)g_esp8266_tcp_connected,
-                (unsigned int)g_esp8266_tcp_closed,
+                    mqtt_temperature_abs_x10 =
+                        (uint32_t)(-mqtt_temperature_x10);
+                }
+                else
+                {
+                    mqtt_temperature_sign = "";
 
-                (unsigned int)g_wifi_join_result,
-                (unsigned int)g_at_test_result,
-                (unsigned int)g_tcp_mux_result,
-                (unsigned int)g_tcp_connect_result,
+                    mqtt_temperature_abs_x10 =
+                        (uint32_t)mqtt_temperature_x10;
+                }
 
-                (unsigned long)g_esp8266_rx_count,
-                (unsigned long)g_esp8266_rx_error,
+                /* 生成 JSON 字符串，保留一位小数 */
+                snprintf(
+                    mqtt_publish_payload,
+                    sizeof(mqtt_publish_payload),
+                    "{\"temperature\":%s%lu.%lu,\"humidity\":%u.%u}",
+                    mqtt_temperature_sign,
+                    (unsigned long)(mqtt_temperature_abs_x10 / 10U),
+                    (unsigned long)(mqtt_temperature_abs_x10 % 10U),
+                    (unsigned int)(mqtt_humidity_x10 / 10U),
+                    (unsigned int)(mqtt_humidity_x10 % 10U)
+                );
 
-                (unsigned int)ESP8266_TcpAvailable(),
-                (unsigned long)g_esp8266_tcp_rx_overflow,
+                /* 使用真实传感器数据重新构造 MQTT PUBLISH */
+                g_mqtt_publish_packet_len = MQTT_BuildPublish(
+                    g_mqtt_publish_packet,
+                    sizeof(g_mqtt_publish_packet),
+                    "stm32/env/data",
+                    mqtt_publish_payload
+                );
 
-                (unsigned int)g_mqtt_connect_state,
-                (unsigned int)g_mqtt_connack_result
-            );
+                if (g_mqtt_publish_packet_len == 0U)
+                {
+                    g_mqtt_publish_test_result = 2U;
+                    g_mqtt_publish_send_result = 2U;
+                    g_mqtt_fail_stage = 14U;
+
+                    g_at_test_state = 17U;
+                }
+                else
+                {
+                    g_mqtt_publish_test_result = 1U;
+
+                    /* 申请发送 MQTT PUBLISH */
+                    snprintf(
+                        mqtt_cipsend_command,
+                        sizeof(mqtt_cipsend_command),
+                        "AT+CIPSEND=%u",
+                        (unsigned int)g_mqtt_publish_packet_len
+                    );
+
+                    if (ESP8266_AT_Start(
+                            mqtt_cipsend_command,
+                            5000U) == ESP8266_AT_RESULT_WAITING)
+                    {
+                        g_at_test_state = 15U;
+                    }
+                    else
+                    {
+                        g_mqtt_publish_send_result = 2U;
+                        g_mqtt_fail_stage = 14U;
+                        g_mqtt_fail_at_result =
+                            (uint8_t)ESP8266_AT_GetResult();
+
+                        g_at_test_state = 17U;
+                    }
+                }
+            }
         }
+
+        /* 状态15：等待 ESP8266 返回 >，然后发送 PUBLISH */
+        else if (g_at_test_state == 15U)
+        {
+            at_result = ESP8266_AT_GetResult();
+
+            if (at_result == ESP8266_AT_RESULT_PROMPT)
+            {
+                if (ESP8266_SendData(
+                        g_mqtt_publish_packet,
+                        g_mqtt_publish_packet_len) == HAL_OK)
+                {
+                    g_at_test_state = 16U;
+                }
+                else
+                {
+                    g_mqtt_publish_send_result = 2U;
+                    g_mqtt_fail_stage = 15U;
+                    g_mqtt_fail_at_result =
+                        (uint8_t)ESP8266_AT_GetResult();
+
+                    g_at_test_state = 17U;
+                }
+            }
+            else if (at_result != ESP8266_AT_RESULT_WAITING)
+            {
+                g_mqtt_publish_send_result = 2U;
+                g_mqtt_fail_stage = 15U;
+                g_mqtt_fail_at_result = (uint8_t)at_result;
+
+                g_at_test_state = 17U;
+            }
+            else if (g_esp8266_tcp_closed != 0U)
+            {
+                g_mqtt_publish_send_result = 2U;
+                g_mqtt_fail_stage = 15U;
+
+                g_at_test_state = 17U;
+            }
+        }
+
+        /* 状态16：等待 ESP8266 返回 SEND OK */
+        else if (g_at_test_state == 16U)
+        {
+            at_result = ESP8266_AT_GetResult();
+
+            if (at_result == ESP8266_AT_RESULT_SEND_OK)
+            {
+                g_mqtt_publish_send_result = 1U;
+                g_at_test_state = 17U;
+            }
+            else if (at_result != ESP8266_AT_RESULT_WAITING)
+            {
+                g_mqtt_publish_send_result = 2U;
+                g_mqtt_fail_stage = 16U;
+                g_mqtt_fail_at_result = (uint8_t)at_result;
+
+                g_at_test_state = 17U;
+            }
+            else if (g_esp8266_tcp_closed != 0U)
+            {
+                g_mqtt_publish_send_result = 2U;
+                g_mqtt_fail_stage = 16U;
+
+                g_at_test_state = 17U;
+            }
+        }
+
+        /* 状态17：等待5秒，准备下一次上传或重连 */
+        else if (g_at_test_state == 17U)
+        {
+            /* 第一次进入时记录时间 */
+            if (mqtt_publish_wait_started == 0U)
+            {
+                mqtt_publish_tick = HAL_GetTick();
+                mqtt_publish_wait_started = 1U;
+            }
+
+            /* 等待5秒 */
+            else if ((HAL_GetTick() - mqtt_publish_tick) >= 5000U)
+            {
+                mqtt_publish_wait_started = 0U;
+
+                /* TCP 正常，继续定时上传 */
+                if ((g_esp8266_tcp_connected != 0U) &&
+                    (g_esp8266_tcp_closed == 0U))
+                {
+                    g_mqtt_publish_send_result = 0U;
+                    g_mqtt_publish_test_result = 0U;
+
+                    g_at_test_state = 14U;
+                }
+                /* TCP 断开，但 Wi-Fi 已恢复 */
+                else if (g_esp8266_wifi_got_ip != 0U)
+                {
+                    /* 重新建立 TCP */
+                    g_at_test_state = 7U;
+                }
+                /*
+                * Wi-Fi 尚未恢复：
+                * 留在状态17，等待下一次检查。
+                */
+            }
+        }
+                /* 扫描触摸 */
+                XPT2046_Scan();
+
+                /* 每隔500ms刷新ESP8266网络调试状态 */
+                if ((HAL_GetTick() - esp_debug_last_tick) >= 500U)
+                {
+                    esp_debug_last_tick = HAL_GetTick();
+
+                    lv_label_set_text_fmt(
+                        esp_debug_label,
+
+                        "ESP STATE:%u\n"
+                        "WIFI:%u IP:%u TCP:%u CLOSED:%u\n"
+                        "JOIN:%u IPQ:%u MUX:%u TCPQ:%u\n"
+                        "UART RX:%lu ER:%lu\n"
+                        "TCP RX:%u TOV:%lu\n"
+                        "MSTATE:%u MRESULT:%u",
+
+                        (unsigned int)g_at_test_state,
+
+                        (unsigned int)g_esp8266_wifi_connected,
+                        (unsigned int)g_esp8266_wifi_got_ip,
+                        (unsigned int)g_esp8266_tcp_connected,
+                        (unsigned int)g_esp8266_tcp_closed,
+
+                        (unsigned int)g_wifi_join_result,
+                        (unsigned int)g_at_test_result,
+                        (unsigned int)g_tcp_mux_result,
+                        (unsigned int)g_tcp_connect_result,
+
+                        (unsigned long)g_esp8266_rx_count,
+                        (unsigned long)g_esp8266_rx_error,
+
+                        (unsigned int)ESP8266_TcpAvailable(),
+                        (unsigned long)g_esp8266_tcp_rx_overflow,
+
+                        (unsigned int)g_mqtt_connect_state,
+                        (unsigned int)g_mqtt_connack_result
+                    );
+                }
 
         /* 处理 LVGL 定时器和界面刷新 */
         lv_timer_handler();
