@@ -695,6 +695,11 @@
               <FileType>1</FileType>
               <FilePath>..\Core\Src\w25qxx.c</FilePath>
             </File>
+            <File>
+              <FileName>env_storage.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\env_storage.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
