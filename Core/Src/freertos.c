@@ -229,7 +229,7 @@ void MX_FREERTOS_Init(void) {
 /* USER CODE END Header_LVGLTask */
 void LVGLTask(void *argument)
 {
-        /* USER CODE BEGIN LVGLTask */
+  /* USER CODE BEGIN LVGLTask */
         SensorMessage_t message;
 
         

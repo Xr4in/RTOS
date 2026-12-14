@@ -36,6 +36,7 @@
 #include "rs485.h"
 #include "modbus.h"
 #include "esp8266.h"
+#include "w25qxx.h"
 
 /* USER CODE END Includes */
 
@@ -87,6 +88,10 @@ volatile Modbus_Status g_modbus_last_status = MODBUS_ERROR_PARAM;
 volatile int16_t g_modbus_temperature = 0;
 volatile uint16_t g_modbus_humidity = 0;
 
+/* W25Q64 JEDEC ID 测试变量 */
+volatile uint8_t g_w25q64_jedec_id[3] = {0};
+
+volatile HAL_StatusTypeDef g_w25q64_read_status = HAL_ERROR;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -134,12 +139,18 @@ int main(void)
   MX_SPI3_Init();
   MX_USART2_UART_Init();
   MX_USART1_UART_Init();
+  MX_SPI2_Init();
   /* USER CODE BEGIN 2 */
+  
+  /* W25Q64 JEDEC ID 读取测试 */
+  g_w25q64_read_status =
+      W25Q64_ReadJEDEC_ID((uint8_t *)g_w25q64_jedec_id);
+    
   /* 启动 ESP8266 USART1 DMA 接收 */
-if (ESP8266_Init() != HAL_OK)
-{
-    Error_Handler();
-}
+  if (ESP8266_Init() != HAL_OK)
+  {
+      Error_Handler();
+  }
   RS485_Init();/* 初始化 RS485 通信 */
   LCD_Init();/* 初始化 LCD */
   XPT2046_Init();/* 初始化 XPT2046 */
@@ -172,56 +183,6 @@ if (ESP8266_Init() != HAL_OK)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-
-    // /* 每隔 2 秒读取一次温湿度传感器 */
-    // if (g_modbus_test_enable &&
-    //     (HAL_GetTick() - modbus_test_tick >= 2000U))
-    // {
-    //     int16_t temperature = 0;
-    //     uint16_t humidity = 0;
-
-    //     modbus_test_tick = HAL_GetTick();
-
-    //     g_modbus_read_count++;
-
-    //     g_modbus_last_status =
-    //         Modbus_ReadTemperatureHumidity(
-    //             0x01,
-    //             &temperature,
-    //             &humidity
-    //         );
-
-    //     if (g_modbus_last_status == MODBUS_OK)
-    //   {
-    //       g_modbus_ok_count++;
-
-    //       /* 保存真实传感器数据 */
-    //       g_modbus_temperature = temperature;
-    //       g_modbus_humidity = humidity;
-
-    //       /* 更新 LVGL 界面 */
-    //       LV_App_SetTemperature(temperature);
-    //       LV_App_SetHumidity(humidity);
-
-    //       /* RS485 通信状态 */
-    //       LV_App_SetRS485Status(LV_APP_RS485_OK);
-    //   }
-    //     else
-    //     {
-    //         g_modbus_error_count++;
-
-    //         /* 标记 RS485 通信异常 */
-    //         LV_App_SetRS485Status(LV_APP_RS485_ERR);
-    //     }
-    // }
-
-    // /* 扫描触摸输入 */
-    // XPT2046_Scan();
-
-    // /* 处理 LVGL 定时器和输入设备 */
-    // lv_timer_handler();
-
-    // HAL_Delay(5);
   }
   /* USER CODE END 3 */
 }

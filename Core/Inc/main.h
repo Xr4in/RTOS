@@ -69,6 +69,8 @@ void Error_Handler(void);
 #define TP_CLK_GPIO_Port GPIOB
 #define TP_DIN_Pin GPIO_PIN_11
 #define TP_DIN_GPIO_Port GPIOB
+#define W25Q64_CS_Pin GPIO_PIN_12
+#define W25Q64_CS_GPIO_Port GPIOB
 #define LCD_CS_Pin GPIO_PIN_6
 #define LCD_CS_GPIO_Port GPIOB
 #define LCD_DC_Pin GPIO_PIN_7

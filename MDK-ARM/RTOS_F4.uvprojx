@@ -432,6 +432,16 @@
               <FilePath>..\Core\Src\modbus.c</FilePath>
             </File>
             <File>
+              <FileName>esp8266.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\esp8266.c</FilePath>
+            </File>
+            <File>
+              <FileName>mqtt.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Core\Src\mqtt.c</FilePath>
+            </File>
+            <File>
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/main.c</FilePath>
@@ -681,14 +691,9 @@
               </FileOption>
             </File>
             <File>
-              <FileName>esp8266.c</FileName>
+              <FileName>w25qxx.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\Core\Src\esp8266.c</FilePath>
-            </File>
-            <File>
-              <FileName>mqtt.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Core\Src\mqtt.c</FilePath>
+              <FilePath>..\Core\Src\w25qxx.c</FilePath>
             </File>
           </Files>
         </Group>
