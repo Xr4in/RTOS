@@ -90,8 +90,35 @@ volatile uint16_t g_modbus_humidity = 0;
 
 /* W25Q64 JEDEC ID 测试变量 */
 volatile uint8_t g_w25q64_jedec_id[3] = {0};
-
 volatile HAL_StatusTypeDef g_w25q64_read_status = HAL_ERROR;
+
+/* W25Q64 状态寄存器测试变量 */
+volatile uint8_t g_w25q64_status_reg1 = 0xFF;
+volatile HAL_StatusTypeDef g_w25q64_status_read_result = HAL_ERROR;
+
+/* W25Q64 指定地址读取测试 */
+volatile uint8_t g_w25q64_read_buffer[16] = {0};
+volatile HAL_StatusTypeDef g_w25q64_data_read_result = HAL_ERROR;
+
+/* W25Q64 扇区擦除测试 */
+volatile HAL_StatusTypeDef g_w25q64_erase_result = HAL_ERROR;
+volatile HAL_StatusTypeDef g_w25q64_erase_read_result = HAL_ERROR;
+volatile uint8_t g_w25q64_erase_verify_buffer[16] = {0};
+
+/* W25Q64 写入测试数据 */
+uint8_t g_w25q64_test_write_buffer[16] =
+{
+    0x11, 0x22, 0x33, 0x44,
+    0x55, 0x66, 0x77, 0x88,
+    0xA5, 0x5A, 0x12, 0x34,
+    0x56, 0x78, 0x9A, 0xBC
+};
+/* W25Q64 写入结果 */
+volatile HAL_StatusTypeDef g_w25q64_write_result = HAL_ERROR;
+/* W25Q64 写入后回读结果 */
+volatile HAL_StatusTypeDef g_w25q64_verify_read_result = HAL_ERROR;
+/* W25Q64 回读数据 */
+volatile uint8_t g_w25q64_verify_buffer[16] = {0};
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -141,11 +168,63 @@ int main(void)
   MX_USART1_UART_Init();
   MX_SPI2_Init();
   /* USER CODE BEGIN 2 */
-  
+
   /* W25Q64 JEDEC ID 读取测试 */
   g_w25q64_read_status =
       W25Q64_ReadJEDEC_ID((uint8_t *)g_w25q64_jedec_id);
-    
+  
+  /* W25Q64 状态寄存器1读取测试 */
+  g_w25q64_status_read_result =
+      W25Q64_ReadStatusReg1(
+          (uint8_t *)&g_w25q64_status_reg1
+      );
+  
+  /* W25Q64 地址0读取16字节测试 */
+  g_w25q64_data_read_result =
+      W25Q64_ReadData(
+          0x000000,
+          (uint8_t *)g_w25q64_read_buffer,
+          16
+      );
+  
+  /* W25Q64 最后一个4KB扇区擦除测试 */
+  g_w25q64_erase_result =
+      W25Q64_EraseSector4K(0x7FF000UL);
+
+  /* 只有擦除成功才读取验证 */
+  if (g_w25q64_erase_result == HAL_OK)
+  {
+      g_w25q64_erase_read_result =
+          W25Q64_ReadData(
+              0x7FF000UL,
+              (uint8_t *)g_w25q64_erase_verify_buffer,
+              16
+          );
+  }
+  /* W25Q64 写入及回读测试 */
+  if (g_w25q64_erase_result == HAL_OK &&
+      g_w25q64_erase_read_result == HAL_OK)
+  {
+      /* 写入16字节测试数据 */
+      g_w25q64_write_result =
+          W25Q64_PageProgram(
+              0x7FF000UL,
+              g_w25q64_test_write_buffer,
+              16
+          );
+
+      /* 写入成功后读取回来 */
+      if (g_w25q64_write_result == HAL_OK)
+      {
+          g_w25q64_verify_read_result =
+              W25Q64_ReadData(
+                  0x7FF000UL,
+                  (uint8_t *)g_w25q64_verify_buffer,
+                  16
+              );
+      }
+  }
+
   /* 启动 ESP8266 USART1 DMA 接收 */
   if (ESP8266_Init() != HAL_OK)
   {
