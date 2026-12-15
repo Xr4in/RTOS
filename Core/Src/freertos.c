@@ -33,6 +33,7 @@
 #include <string.h>
 #include "mqtt.h"
 #include <stdio.h>
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -143,6 +144,7 @@ const osThreadAttr_t lvgl_task_attributes = {
   .stack_size = 512 * 4,
   .priority = (osPriority_t) osPriorityAboveNormal,
 };
+
 /* Definitions for sensor_task */
 osThreadId_t sensor_taskHandle;
 const osThreadAttr_t sensor_task_attributes = {
@@ -206,12 +208,14 @@ void MX_FREERTOS_Init(void) {
   /* creation of sensor_task */
   sensor_taskHandle = osThreadNew(SensorTask, NULL, &sensor_task_attributes);
 
+
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
-  if (lvgl_taskHandle == NULL || sensor_taskHandle == NULL)
-  {
-    Error_Handler();
-  }
+  if (lvgl_taskHandle == NULL ||
+        sensor_taskHandle == NULL)
+    {
+        Error_Handler();
+    }
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -1171,6 +1175,8 @@ void SensorTask(void *argument)
 
   /* USER CODE END SensorTask */
 }
+
+
 
 /* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */

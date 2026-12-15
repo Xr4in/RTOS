@@ -36,7 +36,6 @@
 #include "rs485.h"
 #include "modbus.h"
 #include "esp8266.h"
-#include "w25qxx.h"
 #include "env_storage.h"
 
 /* USER CODE END Includes */
@@ -101,47 +100,8 @@ volatile HAL_StatusTypeDef g_w25q64_status_read_result = HAL_ERROR;
 volatile uint8_t g_w25q64_read_buffer[16] = {0};
 volatile HAL_StatusTypeDef g_w25q64_data_read_result = HAL_ERROR;
 
-/* ================= 温湿度历史记录软件测试 ================= */
-
-volatile uint8_t g_env_storage_test_step = 0U;
-
-/* CRC16测试结果 */
-volatile uint16_t g_env_storage_crc_test = 0U;
-
-/* 编码后的16字节数据 */
-uint8_t g_env_storage_test_buffer[ENV_STORAGE_RECORD_SIZE] = {0};
-
-/* 测试原始记录 */
-ENV_Record_t g_env_storage_test_record =
-{
-    .sequence = 12345U,
-    .timestamp = 0U,
-    .temperature = 2563,
-    .humidity = 6128U,
-    .flags = ENV_RECORD_FLAG_DATA_VALID,
-    .reserved = 0U
-};
-
-/* 解码后的记录 */
-ENV_Record_t g_env_storage_decode_record = {0};
-
-/* 编码、解码结果 */
-volatile uint8_t g_env_storage_encode_result = 0U;
-volatile uint8_t g_env_storage_decode_result = 0U;
-volatile uint8_t g_env_storage_compare_result = 0U;
-
-/* ================= W25Q64历史记录读写测试 ================= */
-
-volatile HAL_StatusTypeDef g_env_flash_erase_result = HAL_ERROR;
-
-volatile uint8_t g_env_flash_write_result = 0U;
-volatile uint8_t g_env_flash_read_result = 0U;
-volatile uint8_t g_env_flash_compare_result = 0U;
-
-ENV_Record_t g_env_flash_read_record = {0};
-
-#define ENV_FLASH_TEST_ADDRESS \
-    (ENV_STORAGE_HISTORY_START + ENV_STORAGE_SECTOR_HEADER_SIZE)
+/* 历史存储初始化结果 */
+volatile uint8_t g_env_storage_init_result = 0U;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -191,96 +151,9 @@ int main(void)
   MX_USART1_UART_Init();
   MX_SPI2_Init();
   /* USER CODE BEGIN 2 */
-  /* ================= 温湿度历史记录软件测试 ================= */
 
-  /* 第一步：验证标准CRC16结果 */
-  {
-      static const uint8_t crc_test_data[] = "123456789";
-
-      g_env_storage_crc_test =
-          ENV_Storage_CRC16(crc_test_data, 9U);
-  }
-
-  /* 第二步：编码温湿度记录 */
-  g_env_storage_encode_result =
-      ENV_Storage_EncodeRecord(
-          &g_env_storage_test_record,
-          g_env_storage_test_buffer);
-
-  /* 第三步：解码温湿度记录 */
-  g_env_storage_decode_result =
-      ENV_Storage_DecodeRecord(
-          g_env_storage_test_buffer,
-          &g_env_storage_decode_record);
-
-  /* 第四步：比较解码结果 */
-  if ((g_env_storage_decode_record.sequence ==
-      g_env_storage_test_record.sequence) &&
-
-      (g_env_storage_decode_record.timestamp ==
-      g_env_storage_test_record.timestamp) &&
-
-      (g_env_storage_decode_record.temperature ==
-      g_env_storage_test_record.temperature) &&
-
-      (g_env_storage_decode_record.humidity ==
-      g_env_storage_test_record.humidity) &&
-
-      (g_env_storage_decode_record.flags ==
-      g_env_storage_test_record.flags))
-  {
-      g_env_storage_compare_result = 1U;
-  }
-  else
-  {
-      g_env_storage_compare_result = 0U;
-  }
-
-  g_env_storage_test_step = 1U;
-
-  /* ================= W25Q64历史记录读写测试 ================= */
-
-  /* 第一步：擦除历史区第一个测试扇区 */
-  g_env_flash_erase_result =
-      W25Q64_EraseSector4K(ENV_STORAGE_HISTORY_START);
-
-  if (g_env_flash_erase_result == HAL_OK)
-  {
-      /* 第二步：写入一条温湿度记录 */
-      g_env_flash_write_result =
-          ENV_Storage_WriteRecord(
-              ENV_FLASH_TEST_ADDRESS,
-              &g_env_storage_test_record);
-
-      /* 第三步：读取刚才写入的记录 */
-      if (g_env_flash_write_result == 1U)
-      {
-          g_env_flash_read_result =
-              ENV_Storage_ReadRecord(
-                  ENV_FLASH_TEST_ADDRESS,
-                  &g_env_flash_read_record);
-      }
-
-      /* 第四步：比较读回数据 */
-      if ((g_env_flash_read_result == 1U) &&
-          (g_env_flash_read_record.sequence ==
-          g_env_storage_test_record.sequence) &&
-          (g_env_flash_read_record.timestamp ==
-          g_env_storage_test_record.timestamp) &&
-          (g_env_flash_read_record.temperature ==
-          g_env_storage_test_record.temperature) &&
-          (g_env_flash_read_record.humidity ==
-          g_env_storage_test_record.humidity) &&
-          (g_env_flash_read_record.flags ==
-          g_env_storage_test_record.flags))
-      {
-          g_env_flash_compare_result = 1U;
-      }
-      else
-      {
-          g_env_flash_compare_result = 0U;
-      }
-  }
+  /* 初始化W25Q64历史存储区，扫描并恢复写入位置 */
+  g_env_storage_init_result = ENV_Storage_Init();
   /* 启动 ESP8266 USART1 DMA 接收 */
   if (ESP8266_Init() != HAL_OK)
   {

@@ -78,6 +78,36 @@ typedef struct
 
 } ENV_Record_t;
 
+
+/* =========================================================
+ * 历史数据扇区头部
+ * 固定长度：16字节
+ * ========================================================= */
+
+#define ENV_STORAGE_SECTOR_MAGIC_0  0x45U  /* E */
+#define ENV_STORAGE_SECTOR_MAGIC_1  0x4EU  /* N */
+#define ENV_STORAGE_SECTOR_MAGIC_2  0x56U  /* V */
+#define ENV_STORAGE_SECTOR_MAGIC_3  0x48U  /* H */
+
+#define ENV_STORAGE_FORMAT_VERSION  1U
+
+typedef struct
+{
+    uint32_t sector_sequence;  /* 扇区顺序编号 */
+
+} ENV_SectorHeader_t;
+
+/* 写入指定扇区的头部 */
+uint8_t ENV_Storage_WriteSectorHeader(
+    uint32_t sector_index,
+    uint32_t sector_sequence);
+
+/* 读取并校验指定扇区的头部 */
+uint8_t ENV_Storage_ReadSectorHeader(
+    uint32_t sector_index,
+    ENV_SectorHeader_t *header);
+
+
 /* CRC16计算 */
 uint16_t ENV_Storage_CRC16(const uint8_t *data, uint16_t length);
 
@@ -100,5 +130,27 @@ uint8_t ENV_Storage_WriteRecord(
 uint8_t ENV_Storage_ReadRecord(
     uint32_t address,
     ENV_Record_t *record);
+
+/* =========================================================
+ * 连续追加存储
+ * ========================================================= */
+
+/* 初始化指定扇区，扫描已有记录，恢复下一个写入位置 */
+uint8_t ENV_Storage_InitSector(uint32_t sector_index);
+
+/* 追加一条记录，成功时返回实际写入地址 */
+uint8_t ENV_Storage_AppendRecord(
+    const ENV_Record_t *record,
+    uint32_t *written_address);
+
+/* 初始化历史存储区，扫描并恢复最新写入位置 */
+uint8_t ENV_Storage_Init(void);
+
+/* 获取当前活动扇区编号 */
+uint32_t ENV_Storage_GetActiveSector(void);
+
+/* 获取当前扇区下一个记录槽编号 */
+uint16_t ENV_Storage_GetNextSlot(void);
+
 
 #endif
